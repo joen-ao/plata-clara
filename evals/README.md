@@ -6,7 +6,7 @@
 pnpm exec tsx evals/run.ts
 ```
 
-**Estado: sin resultados.** Todavía no se ha llamado a ningún modelo, así que no hay exactitud que publicar.
+**Estado: con resultados** del 29 nov 2026 en [results](results): [extracción](results/2026-11-29.md) y [banderas de estafa](results/sms-2026-11-29.md).
 
 - El runner solo escribe `results/AAAA-MM-DD.md` si las 15 respuestas salieron de un modelo (`live` o `recorded`). Si falta una, sale con código 2 y no escribe nada.
 - Las entradas `fixture` de `packages/ai/cache` están escritas a mano para la demo. El runner no las lee y, si aparecieran, se niega a publicar.
