@@ -10,6 +10,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "test.plataclara.demo",
       "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Plata Clara se conecta al servidor de la demo en tu red.",
         "UIViewControllerBasedStatusBarAppearance": false,
         "UIStatusBarStyle": "UIStatusBarStyleLightContent",
         "CFBundleDevelopmentRegion": "es",
