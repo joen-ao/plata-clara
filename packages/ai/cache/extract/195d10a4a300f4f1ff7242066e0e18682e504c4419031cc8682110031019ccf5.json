@@ -1,0 +1,30 @@
+{
+  "input_hash": "e5b1084400daec56bfc13908eedf2a75159cea70c31252883ed8c273d2226fd3",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 600,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "payslip",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-11-13",
+    "payer_country": "US",
+    "payer_name": "Harborlight Media Inc.",
+    "period_label": null,
+    "periodicity": "biweekly",
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "e5b1084400daec56bfc13908eedf2a75159cea70c31252883ed8c273d2226fd3",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

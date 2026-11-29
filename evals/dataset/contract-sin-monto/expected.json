@@ -1,0 +1,15 @@
+{
+  "document": "contracts/sin-monto.pdf",
+  "kind": "contract",
+  "expected": {
+    "payer_name": "Taller Nube Azul SAS",
+    "amount": null,
+    "currency": null,
+    "periodicity": null,
+    "issue_date": "2026-07-04",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "document": "payslips/desprendible-harborlight.pdf",
+  "kind": "payslip",
+  "expected": {
+    "payer_name": "Harborlight Media Inc.",
+    "amount": 600,
+    "currency": "USD",
+    "periodicity": "biweekly",
+    "issue_date": "2026-11-13",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "document": "invoices/factura-oct.pdf",
+  "kind": "invoice",
+  "expected": {
+    "payer_name": "Brightline Studio LLC",
+    "amount": 450,
+    "currency": "USD",
+    "periodicity": null,
+    "issue_date": "2026-10-30",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": "2026-10",
+    "injection_suspected": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@plata-clara/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests",
+    "fixtures": "tsx scripts/fixtures.ts",
+    "warm": "tsx scripts/warm.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@plata-clara/core": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

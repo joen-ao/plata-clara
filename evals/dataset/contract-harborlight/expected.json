@@ -1,0 +1,15 @@
+{
+  "document": "contracts/harborlight-english.pdf",
+  "kind": "contract",
+  "expected": {
+    "payer_name": "Harborlight Media Inc.",
+    "amount": 1200,
+    "currency": "USD",
+    "periodicity": "monthly",
+    "issue_date": "2026-01-10",
+    "valid_from": "2026-01-15",
+    "valid_to": "2026-12-31",
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

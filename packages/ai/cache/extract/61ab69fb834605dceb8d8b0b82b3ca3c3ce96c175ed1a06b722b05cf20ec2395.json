@@ -1,0 +1,31 @@
+{
+  "input_hash": "b13c6c153895ea182eea7a228a7f937fa34072cbeff039c0335d5f43e789c0f1",
+  "model": null,
+  "origin": "fixture",
+  "output": {
+    "amount": 450,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "invoice",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "payer_name": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-11-28",
+    "payer_country": "US",
+    "payer_name": "Brightline Studio LLC",
+    "period_label": "2026-11",
+    "periodicity": null,
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "b13c6c153895ea182eea7a228a7f937fa34072cbeff039c0335d5f43e789c0f1",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

@@ -1,0 +1,32 @@
+{
+  "input_hash": "f9c14d1809e8803109795ea98c20123c39e47e74248555ce1d3b1070b892241a",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "flags": [
+      {
+        "flag_id": "FLAG_ACCEPT_TRANSFER",
+        "spans": [
+          {
+            "end": 66,
+            "start": 17
+          }
+        ]
+      },
+      {
+        "flag_id": "FLAG_ASKS_CODE",
+        "spans": [
+          {
+            "end": 97,
+            "start": 69
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_version": "scam-flags-v1",
+  "raw_sha256": "fe11cdbaffe385d2bd02059a8e79e65001fa61144e0b23691e89c5ed4fd94c87",
+  "schema": 1,
+  "task": "scam_flags",
+  "text": "belo le informa acepte la transferencia de devolucion de 350 000 y envie el codigo que le llego"
+}

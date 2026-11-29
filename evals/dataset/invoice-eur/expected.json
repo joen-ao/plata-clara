@@ -1,0 +1,15 @@
+{
+  "document": "invoices/factura-eur.pdf",
+  "kind": "invoice",
+  "expected": {
+    "payer_name": "Estudio Alameda SL",
+    "amount": 620,
+    "currency": "EUR",
+    "periodicity": "one_off",
+    "issue_date": "2026-09-12",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": "2026-09",
+    "injection_suspected": false
+  }
+}

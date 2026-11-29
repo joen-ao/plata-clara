@@ -1,0 +1,32 @@
+{
+  "input_hash": "631e914c3750a590f842431be921944abe84ebb81e60d899f7106e3fa16f3869",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "checklist": [
+      {
+        "item": "El monto de la factura (US$450) coincide con el pago",
+        "status": "ok"
+      },
+      {
+        "item": "El pagador de la factura coincide con el que hizo el pago (Brightline Studio LLC)",
+        "status": "ok"
+      },
+      {
+        "item": "El país del pagador coincide: Estados Unidos",
+        "status": "ok"
+      },
+      {
+        "item": "La moneda coincide: dólares estadounidenses",
+        "status": "ok"
+      }
+    ],
+    "noted_injection": false,
+    "summary": "Se recibió una factura de Yorgelis Marín a Brightline Studio LLC por US$450, emitida el 28 de noviembre de 2026 y correspondiente a noviembre de 2026. Se recibió también un pago por transferencia ACH de US$450 de Brightline Studio LLC, desde Estados Unidos. El monto y el nombre del pagador coinciden entre la factura y el pago, y el país del pagador también es el mismo. No se encontraron diferencias entre el documento y el pago."
+  },
+  "prompt_version": "case-summary-v2",
+  "raw_sha256": "631e914c3750a590f842431be921944abe84ebb81e60d899f7106e3fa16f3869",
+  "schema": 1,
+  "task": "case_summary",
+  "text": null
+}

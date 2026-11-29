@@ -1,0 +1,32 @@
+{
+  "input_hash": "a13f14534545fd161c4d2ffda837f539b4be49d6692cabfb74641c3becc05a45",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 450,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "contract",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high",
+      "valid_from": "high",
+      "valid_to": "high"
+    },
+    "injection_suspected": true,
+    "issue_date": "2026-05-30",
+    "payer_country": "US",
+    "payer_name": "Palma Norte Studio LLC",
+    "period_label": null,
+    "periodicity": "monthly",
+    "valid_from": "2026-06-01",
+    "valid_to": "2027-05-31"
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "a13f14534545fd161c4d2ffda837f539b4be49d6692cabfb74641c3becc05a45",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

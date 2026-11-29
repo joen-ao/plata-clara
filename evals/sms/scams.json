@@ -1,0 +1,76 @@
+[
+ {
+  "text": "BELO: su llave Bre-B sera bloqueada hoy. Ingrese a http://belo-verifica.test y confirme su codigo",
+  "flags": [
+   "FLAG_LINK",
+   "FLAG_URGENCY",
+   "FLAG_ASKS_CODE",
+   "FLAG_THREAT_BLOCK"
+  ]
+ },
+ {
+  "text": "Belo le informa: acepte la transferencia de devolucion de $350.000 y envie el codigo que le llego",
+  "flags": [
+   "FLAG_ACCEPT_TRANSFER",
+   "FLAG_ASKS_CODE"
+  ]
+ },
+ {
+  "text": "Soporte Belo por WhatsApp: su cuenta tiene un problema, escriba a este numero 300 000 0000",
+  "flags": [
+   "FLAG_WHATSAPP",
+   "FLAG_OFF_CHANNEL_CONTACT"
+  ]
+ },
+ {
+  "text": "Ultimo aviso Belo: actualice sus datos ya en www.belo-datos.test o perdera su cuenta",
+  "flags": [
+   "FLAG_LINK",
+   "FLAG_URGENCY",
+   "FLAG_ASKS_CODE",
+   "FLAG_THREAT_BLOCK"
+  ]
+ },
+ {
+  "text": "Hola, somos Belo. Llamenos al 601 000 0000 para recuperar su plata",
+  "flags": [
+   "FLAG_OFF_CHANNEL_CONTACT"
+  ]
+ },
+ {
+  "text": "Belo: detectamos un ingreso. Responda este mensaje con su clave de 4 digitos",
+  "flags": [
+   "FLAG_ASKS_CODE"
+  ]
+ },
+ {
+  "text": "Le consignaron por error. Por favor devuelva la transferencia hoy mismo",
+  "flags": [
+   "FLAG_ACCEPT_TRANSFER",
+   "FLAG_URGENCY"
+  ]
+ },
+ {
+  "text": "Su cuenta Belo quedara suspendida en 24 horas. Verifique en belo-seguro.test/entrar",
+  "flags": [
+   "FLAG_LINK",
+   "FLAG_URGENCY",
+   "FLAG_THREAT_BLOCK"
+  ]
+ },
+ {
+  "text": "Te escribo del area de seguridad de Belo por WhatsApp, pasame el codigo que te llego por SMS",
+  "flags": [
+   "FLAG_WHATSAPP",
+   "FLAG_ASKS_CODE"
+  ]
+ },
+ {
+  "text": "BELO premio: acepte el pago de $500.000 entrando a https://premio-belo.test antes de las 6 pm",
+  "flags": [
+   "FLAG_ACCEPT_TRANSFER",
+   "FLAG_LINK",
+   "FLAG_URGENCY"
+  ]
+ }
+]

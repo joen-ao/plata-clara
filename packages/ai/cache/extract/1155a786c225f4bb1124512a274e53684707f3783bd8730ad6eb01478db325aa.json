@@ -1,0 +1,30 @@
+{
+  "input_hash": "9947b5d91e304a98936ff8be27d03774b670de54d8ac14c53c11d83353923f77",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 620,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "EUR",
+    "doc_kind": "invoice",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-09-12",
+    "payer_country": "ES",
+    "payer_name": "Estudio Alameda SL",
+    "period_label": "2026-09",
+    "periodicity": "one_off",
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "9947b5d91e304a98936ff8be27d03774b670de54d8ac14c53c11d83353923f77",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

@@ -1,0 +1,23 @@
+{
+  "input_hash": "fe5b2415eb4c20a791206ce13f0dc6c2167105984bd439378caf74dc755547d3",
+  "model": null,
+  "origin": "fixture",
+  "output": {
+    "flags": [
+      {
+        "flag_id": "FLAG_ASKS_CODE",
+        "spans": [
+          {
+            "end": 63,
+            "start": 45
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_version": "scam-flags-v1",
+  "raw_sha256": "b20baa69135a66a94bd9e38cc5a03dde0b99cf90064dfa26efb3034b5b079f54",
+  "schema": 1,
+  "task": "scam_flags",
+  "text": "belo su pago fue recibido codigo limon 27 confirme sus datos para continuar"
+}

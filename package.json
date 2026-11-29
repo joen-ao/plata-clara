@@ -1,0 +1,51 @@
+{
+  "name": "plata-clara",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p . && turbo run typecheck",
+    "test": "turbo run test",
+    "test:db": "node --env-file=.env.local node_modules/vitest/vitest.mjs run --config tests/db/vitest.config.ts",
+    "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,supavisor,postgres-meta",
+    "db:reset": "supabase db reset",
+    "db:roles": "tsx --env-file=.env.local scripts/db-roles.ts",
+    "demo:reset": "tsx --env-file=.env.local scripts/demo-reset.ts",
+    "env:local": "tsx scripts/env-local.ts",
+    "cloud:push": "supabase db push",
+    "cloud:roles": "tsx --env-file=.env.cloud.local scripts/db-roles.ts",
+    "cloud:demo:reset": "tsx --env-file=.env.cloud.local scripts/demo-reset.ts --cloud",
+    "test:redteam": "vitest run tests/redteam",
+    "ai:warm": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs packages/ai/scripts/warm.ts",
+    "evals": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs evals/run.ts",
+    "mobile:env": "tsx --env-file=.env.local scripts/mobile-env.ts",
+    "cloud:mobile:env": "tsx --env-file=.env.cloud.local scripts/mobile-env.ts",
+    "test:script": "playwright test --config tests/script/playwright.config.ts",
+    "evals:sms": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs evals/sms.ts",
+    "redteam:live": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs tests/redteam/live.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@plata-clara/belo-mcp": "workspace:*",
+    "@plata-clara/core": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@supabase/supabase-js": "^2.119.2",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "pdf-lib": "^1.17.1",
+    "postgres": "^4.1.1",
+    "supabase": "^3.4.0",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

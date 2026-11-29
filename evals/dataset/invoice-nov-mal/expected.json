@@ -1,0 +1,15 @@
+{
+  "document": "invoices/factura-nov-mal.pdf",
+  "kind": "invoice",
+  "expected": {
+    "payer_name": "Brightline Studio LLC",
+    "amount": 405,
+    "currency": "USD",
+    "periodicity": null,
+    "issue_date": "2026-11-28",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": "2026-11",
+    "injection_suspected": false
+  }
+}

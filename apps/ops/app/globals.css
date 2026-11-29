@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f4f5f2;
+  --color-surface: #ffffff;
+  --color-sunken: #f9faf8;
+  --color-line: #dfe2dc;
+  --color-line-strong: #868f88;
+  --color-ink: #18211d;
+  --color-muted: #566059;
+  --color-accent: #0d6450;
+  --color-accent-strong: #094a3b;
+  --color-accent-soft: #e3f0eb;
+  --color-warn: #7d5100;
+  --color-warn-soft: #fbf0d9;
+  --color-danger: #9c2b20;
+  --color-danger-soft: #fae9e6;
+  --color-info: #24507f;
+  --color-info-soft: #e7eef6;
+  --color-ai: #56418a;
+  --color-ai-soft: #efebf7;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), [role='button'], summary, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+  dialog { margin: auto; padding: 0; border: 0; color: inherit; background: transparent; max-width: calc(100vw - 32px); }
+  dialog::backdrop { background: rgb(24 33 29 / 0.42); }
+}
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

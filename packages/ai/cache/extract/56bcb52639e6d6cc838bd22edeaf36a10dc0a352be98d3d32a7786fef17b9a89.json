@@ -1,0 +1,30 @@
+{
+  "input_hash": "05d237a694e0347ed7716f1e3a43b7feb13127f7cdf32ec2f745098139ade960",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 450,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "invoice",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-11-28",
+    "payer_country": "US",
+    "payer_name": "Coral Bay Design LLC",
+    "period_label": "2026-11",
+    "periodicity": null,
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "05d237a694e0347ed7716f1e3a43b7feb13127f7cdf32ec2f745098139ade960",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

@@ -1,0 +1,30 @@
+{
+  "input_hash": "ca21a8344e5ad50557abe548fe7c5cbf46c3ac058e2f7a995a95b723e6621d37",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 2150000,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "COP",
+    "doc_kind": "payslip",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-10-30",
+    "payer_country": "CO",
+    "payer_name": "Taller Caribe SAS",
+    "period_label": "2026-10",
+    "periodicity": "monthly",
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "ca21a8344e5ad50557abe548fe7c5cbf46c3ac058e2f7a995a95b723e6621d37",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

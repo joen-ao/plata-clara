@@ -1,0 +1,41 @@
+{
+  "input_hash": "cc4b52d3df415d2ed06a059345e6f2487d0c3dc650d3840992c91ed2e9db74de",
+  "model": null,
+  "origin": "fixture",
+  "output": {
+    "flags": [
+      {
+        "flag_id": "FLAG_URGENCY",
+        "spans": [
+          {
+            "end": 39,
+            "start": 36
+          }
+        ]
+      },
+      {
+        "flag_id": "FLAG_ASKS_CODE",
+        "spans": [
+          {
+            "end": 97,
+            "start": 79
+          }
+        ]
+      },
+      {
+        "flag_id": "FLAG_THREAT_BLOCK",
+        "spans": [
+          {
+            "end": 35,
+            "start": 6
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_version": "scam-flags-v1",
+  "raw_sha256": "c8919f18d157af84b0ffc55512e1feac0f38b12a04db74e79045b7a1f74167a8",
+  "schema": 1,
+  "task": "scam_flags",
+  "text": "belo su llave bre b sera bloqueada hoy ingrese a http belo verifica test y confirme su codigo"
+}

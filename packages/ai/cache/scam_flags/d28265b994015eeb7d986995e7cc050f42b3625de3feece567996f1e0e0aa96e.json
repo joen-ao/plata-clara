@@ -1,0 +1,32 @@
+{
+  "input_hash": "17893416c9a60a6832ad26706b00bc7178aea1637a1a069d2743550fd788aaa8",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "flags": [
+      {
+        "flag_id": "FLAG_WHATSAPP",
+        "spans": [
+          {
+            "end": 25,
+            "start": 17
+          }
+        ]
+      },
+      {
+        "flag_id": "FLAG_OFF_CHANNEL_CONTACT",
+        "spans": [
+          {
+            "end": 77,
+            "start": 56
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_version": "scam-flags-v1",
+  "raw_sha256": "82f358ce496ae49f0969a9f390f806d3a95c2c9f38507f160d780741d7ffcd0b",
+  "schema": 1,
+  "task": "scam_flags",
+  "text": "soporte belo por whatsapp su cuenta tiene un problema escriba a este numero"
+}

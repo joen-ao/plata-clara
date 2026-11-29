@@ -1,0 +1,33 @@
+{
+  "input_hash": "da1a37e87232ef31e4f3054f9ab4da92cfb2c54329264d302577d20311025694",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 80,
+    "beneficiary_name": "Yorgelis",
+    "currency": "USD",
+    "doc_kind": "chat_capture",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "low",
+      "period_label": "high",
+      "periodicity": "high",
+      "valid_from": "high",
+      "valid_to": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-11-18",
+    "payer_country": null,
+    "payer_name": null,
+    "period_label": null,
+    "periodicity": "one_off",
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "da1a37e87232ef31e4f3054f9ab4da92cfb2c54329264d302577d20311025694",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

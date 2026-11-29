@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Plata Clara",
+    "slug": "plata-clara",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "test.plataclara.demo"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A3F33",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "test.plataclara.demo"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      ["expo-router", { "sitemap": false }],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-notifications",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Plata Clara usa el micrófono para tu declaración por voz.",
+          "speechRecognitionPermission": "Plata Clara convierte tu voz en texto en tu celular."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Plata Clara usa tus fotos para leer tus documentos.",
+          "cameraPermission": "Plata Clara usa la cámara para leer tus documentos."
+        }
+      ]
+    ],
+    "scheme": "plataclara"
+  }
+}

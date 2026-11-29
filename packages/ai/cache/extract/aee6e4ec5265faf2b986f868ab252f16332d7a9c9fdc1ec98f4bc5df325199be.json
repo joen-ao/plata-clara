@@ -1,0 +1,32 @@
+{
+  "input_hash": "e4c872a379f9dff49bf9757f1b19879c4a488344f334b5f7000a2a88f1426cc6",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 35.5,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "sale_receipt",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high",
+      "valid_from": "high",
+      "valid_to": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": "2026-08-21",
+    "payer_country": "CO",
+    "payer_name": "Librería Puerto Papel SAS",
+    "period_label": null,
+    "periodicity": "one_off",
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "e4c872a379f9dff49bf9757f1b19879c4a488344f334b5f7000a2a88f1426cc6",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

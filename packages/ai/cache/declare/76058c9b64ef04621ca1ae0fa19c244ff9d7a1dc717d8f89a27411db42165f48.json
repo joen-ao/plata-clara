@@ -1,0 +1,20 @@
+{
+  "input_hash": "9245acd0f785425f3de35edf2d42569b2760147c78936077ff963caf4ace2f47",
+  "model": null,
+  "origin": "fixture",
+  "output": {
+    "amount": 100,
+    "currency": "USD",
+    "off_topic": false,
+    "periodicity": "monthly",
+    "purpose": "rent",
+    "relationship": "sibling",
+    "sender_country": "CL",
+    "sender_name": "Luis"
+  },
+  "prompt_version": "declare-v1",
+  "raw_sha256": "86d44424181712b0e1f81f20fb21632e50c6f0c920b44c71dd2d23a3725202f6",
+  "schema": 1,
+  "task": "declare",
+  "text": "mi hermano luis me manda cien dolares cada mes desde chile para el arriendo"
+}

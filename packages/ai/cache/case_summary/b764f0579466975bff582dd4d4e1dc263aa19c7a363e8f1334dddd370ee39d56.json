@@ -1,0 +1,32 @@
+{
+  "input_hash": "4338325ae98402274c8410767878a6f80bfd9f5ba59b4bb502023bbdeedd45e2",
+  "model": null,
+  "origin": "fixture",
+  "output": {
+    "checklist": [
+      {
+        "item": "Monto de la factura igual al del movimiento",
+        "status": "ok"
+      },
+      {
+        "item": "Pagador de la factura igual al del movimiento",
+        "status": "ok"
+      },
+      {
+        "item": "Factura del periodo solicitado (2026-11)",
+        "status": "ok"
+      },
+      {
+        "item": "Contrato vigente adjunto al caso",
+        "status": "missing"
+      }
+    ],
+    "noted_injection": false,
+    "summary": "Pago ACH de US$450 de Brightline Studio LLC (EE. UU.).\nSe recibió la factura de 2026-11 por US$450 (amount, period_label).\nEl pagador de la factura es el mismo del movimiento (payer_name).\nEl expediente declara US$450 mensuales de este cliente (amount_expected).\nNo hay discrepancias registradas."
+  },
+  "prompt_version": "case-summary-v2",
+  "raw_sha256": "4338325ae98402274c8410767878a6f80bfd9f5ba59b4bb502023bbdeedd45e2",
+  "schema": 1,
+  "task": "case_summary",
+  "text": null
+}

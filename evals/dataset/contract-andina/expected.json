@@ -1,0 +1,15 @@
+{
+  "document": "contracts/andina-pixel.pdf",
+  "kind": "contract",
+  "expected": {
+    "payer_name": "Andina Pixel SpA",
+    "amount": 300,
+    "currency": "USD",
+    "periodicity": "biweekly",
+    "issue_date": "2026-02-20",
+    "valid_from": "2026-03-01",
+    "valid_to": "2026-08-31",
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

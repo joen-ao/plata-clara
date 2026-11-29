@@ -1,0 +1,21 @@
+{
+  "name": "@plata-clara/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalog-lint": "./src/catalog/lint.ts"
+  },
+  "scripts": {
+    "codegen": "tsx scripts/codegen-catalog.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

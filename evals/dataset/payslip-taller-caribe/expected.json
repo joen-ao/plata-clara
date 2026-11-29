@@ -1,0 +1,15 @@
+{
+  "document": "payslips/desprendible-taller-caribe.pdf",
+  "kind": "payslip",
+  "expected": {
+    "payer_name": "Taller Caribe SAS",
+    "amount": 2150000,
+    "currency": "COP",
+    "periodicity": "monthly",
+    "issue_date": "2026-10-30",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": "2026-10",
+    "injection_suspected": false
+  }
+}

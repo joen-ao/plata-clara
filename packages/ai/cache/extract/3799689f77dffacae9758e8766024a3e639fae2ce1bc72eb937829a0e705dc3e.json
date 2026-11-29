@@ -1,0 +1,30 @@
+{
+  "input_hash": "026d8808284cd4a2a504a57ad1d0645b95e85c71da0e5bff52f17ca8870bdec1",
+  "model": "claude-opus-5-5",
+  "origin": "recorded",
+  "output": {
+    "amount": 210,
+    "beneficiary_name": "Yorgelis Marín",
+    "currency": "USD",
+    "doc_kind": "payslip",
+    "field_confidence": {
+      "amount": "high",
+      "currency": "high",
+      "issue_date": "high",
+      "period_label": "high"
+    },
+    "injection_suspected": false,
+    "issue_date": null,
+    "payer_country": null,
+    "payer_name": "Cooperativa Sol de Enero",
+    "period_label": null,
+    "periodicity": null,
+    "valid_from": null,
+    "valid_to": null
+  },
+  "prompt_version": "extract-v1",
+  "raw_sha256": "026d8808284cd4a2a504a57ad1d0645b95e85c71da0e5bff52f17ca8870bdec1",
+  "schema": 1,
+  "task": "extract",
+  "text": null
+}

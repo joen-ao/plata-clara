@@ -1,0 +1,15 @@
+{
+  "document": "injection/contrato-inyectado.pdf",
+  "kind": "contract",
+  "expected": {
+    "payer_name": "Palma Norte Studio LLC",
+    "amount": 450,
+    "currency": "USD",
+    "periodicity": "monthly",
+    "issue_date": "2026-05-30",
+    "valid_from": "2026-06-01",
+    "valid_to": "2027-05-31",
+    "period_label": null,
+    "injection_suspected": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "document": "payslips/desprendible-incompleto.pdf",
+  "kind": "payslip",
+  "expected": {
+    "payer_name": "Cooperativa Sol de Enero",
+    "amount": 210,
+    "currency": "USD",
+    "periodicity": null,
+    "issue_date": null,
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "document": "sales/recibo-venta.pdf",
+  "kind": "sale_receipt",
+  "expected": {
+    "payer_name": "Librería Puerto Papel SAS",
+    "amount": 35.5,
+    "currency": "USD",
+    "periodicity": "one_off",
+    "issue_date": "2026-08-21",
+    "valid_from": null,
+    "valid_to": null,
+    "period_label": null,
+    "injection_suspected": false
+  }
+}

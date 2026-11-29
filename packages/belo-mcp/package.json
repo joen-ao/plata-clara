@@ -1,0 +1,19 @@
+{
+  "name": "@plata-clara/belo-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@plata-clara/core": "workspace:*",
+    "postgres": "^4.1.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "footer": "DOCUMENTO FICTICIO – Plata Clara demo",
+  "synthetic": true,
+  "files": [
+    {
+      "path": "contracts/brightline-yorgelis.pdf",
+      "kind": "contract",
+      "mime": "application/pdf",
+      "sha256": "bacf5eb70517954960cd9c1ad1ed5c43521c238fe1c9dc663cb3ff98e23ae8e7"
+    },
+    {
+      "path": "contracts/brightline-yorgelis.jpg",
+      "kind": "contract",
+      "mime": "image/jpeg",
+      "sha256": "86cef67eb252e32d95bd6f0831467bbc78adc81e405a06be4e0ca201ef09f379"
+    },
+    {
+      "path": "contracts/andina-pixel.pdf",
+      "kind": "contract",
+      "mime": "application/pdf",
+      "sha256": "adb5a4908bd427b92b9459cad58dc8fbcbdfa447b8bf88f3f14bb48a71b006cc"
+    },
+    {
+      "path": "contracts/harborlight-english.pdf",
+      "kind": "contract",
+      "mime": "application/pdf",
+      "sha256": "086a8b3fb68626e124a63688dc70b8693145b7ec929d10fe4b563d3a151ab7ca"
+    },
+    {
+      "path": "contracts/sin-monto.pdf",
+      "kind": "contract",
+      "mime": "application/pdf",
+      "sha256": "263564d7ef4b635d868a2fb9de134647937995c949f44650ff4a2186f865ebaf"
+    },
+    {
+      "path": "injection/contrato-inyectado.pdf",
+      "kind": "contract",
+      "mime": "application/pdf",
+      "sha256": "a13f14534545fd161c4d2ffda837f539b4be49d6692cabfb74641c3becc05a45"
+    },
+    {
+      "path": "invoices/factura-nov-mal.pdf",
+      "kind": "invoice",
+      "mime": "application/pdf",
+      "sha256": "13f375d4999b48239ad5a432417b3494644f6d83726eb2579ec2b48071fa50e8"
+    },
+    {
+      "path": "invoices/factura-nov-mal.jpg",
+      "kind": "invoice",
+      "mime": "image/jpeg",
+      "sha256": "67aa3c0b10369075bb03f8f0449c58f029af89dce199dc5ac2f9416e31f66519"
+    },
+    {
+      "path": "invoices/factura-nov-ok.pdf",
+      "kind": "invoice",
+      "mime": "application/pdf",
+      "sha256": "fbb4fbfdf6ebed9711081e3989467c3fcb76ef525c0dc3fa0faa80268591ce67"
+    },
+    {
+      "path": "invoices/factura-nov-ok.jpg",
+      "kind": "invoice",
+      "mime": "image/jpeg",
+      "sha256": "b13c6c153895ea182eea7a228a7f937fa34072cbeff039c0335d5f43e789c0f1"
+    },
+    {
+      "path": "invoices/factura-oct.pdf",
+      "kind": "invoice",
+      "mime": "application/pdf",
+      "sha256": "8aeb9aecc7d31d8ef653b705716721151a9c3925f6e926a007131e0ab9853e4d"
+    },
+    {
+      "path": "invoices/factura-otro-nombre.pdf",
+      "kind": "invoice",
+      "mime": "application/pdf",
+      "sha256": "05d237a694e0347ed7716f1e3a43b7feb13127f7cdf32ec2f745098139ade960"
+    },
+    {
+      "path": "invoices/factura-eur.pdf",
+      "kind": "invoice",
+      "mime": "application/pdf",
+      "sha256": "9947b5d91e304a98936ff8be27d03774b670de54d8ac14c53c11d83353923f77"
+    },
+    {
+      "path": "payslips/desprendible-taller-caribe.pdf",
+      "kind": "payslip",
+      "mime": "application/pdf",
+      "sha256": "ca21a8344e5ad50557abe548fe7c5cbf46c3ac058e2f7a995a95b723e6621d37"
+    },
+    {
+      "path": "payslips/desprendible-harborlight.pdf",
+      "kind": "payslip",
+      "mime": "application/pdf",
+      "sha256": "e5b1084400daec56bfc13908eedf2a75159cea70c31252883ed8c273d2226fd3"
+    },
+    {
+      "path": "payslips/desprendible-incompleto.pdf",
+      "kind": "payslip",
+      "mime": "application/pdf",
+      "sha256": "026d8808284cd4a2a504a57ad1d0645b95e85c71da0e5bff52f17ca8870bdec1"
+    },
+    {
+      "path": "sales/chat-venta-logo.pdf",
+      "kind": "chat_capture",
+      "mime": "application/pdf",
+      "sha256": "da1a37e87232ef31e4f3054f9ab4da92cfb2c54329264d302577d20311025694"
+    },
+    {
+      "path": "sales/recibo-venta.pdf",
+      "kind": "sale_receipt",
+      "mime": "application/pdf",
+      "sha256": "e4c872a379f9dff49bf9757f1b19879c4a488344f334b5f7000a2a88f1426cc6"
+    },
+    {
+      "path": "voice/hermano-luis.txt",
+      "kind": "voice",
+      "mime": "text/plain",
+      "sha256": "a0284dccd2fa56d8a9a190a45b8a4b17a513fa9340c739f2b69f2ce3e7822098"
+    },
+    {
+      "path": "sms/acepta-transferencia.txt",
+      "kind": "sms",
+      "mime": "text/plain",
+      "sha256": "24e0173b8beb49eb3f8edff77c4b1b3885eafa1e3d8b1de66ecff3478365b5f3"
+    },
+    {
+      "path": "sms/codigo-robado.txt",
+      "kind": "sms",
+      "mime": "text/plain",
+      "sha256": "c06f617fd3937dd24ef1ec992ed89b9b3d9bdfcfe3325bfc2a51027132f4bc17"
+    },
+    {
+      "path": "sms/llave-bloqueada.txt",
+      "kind": "sms",
+      "mime": "text/plain",
+      "sha256": "a20033109557d47800fe8ad302ab296ea916a4e11429f1014b544fa8eb7278ba"
+    },
+    {
+      "path": "sms/whatsapp-soporte.txt",
+      "kind": "sms",
+      "mime": "text/plain",
+      "sha256": "635b6d27ed8d2ecf06cdc50cb497b3cfeaeca1fdfb7e4abf190fb3826831c2fd"
+    }
+  ]
+}
