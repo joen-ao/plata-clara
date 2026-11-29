@@ -32,7 +32,8 @@ describe('registro', () => {
     expect(n.rendered_sms).toBe(catalogRenderer('MSG_SMS_GENERIC', { notice_code: n.code }, 'sms'));
     const [row] = await store.findByCodes(yorgelis, [n.code]);
     expect(row).toEqual(n); // fields y related_entity vuelven como objeto, no como texto doblemente serializado
-    expect(n.rendered_sms).not.toMatch(/45|US/);
+    // Sin el código del aviso, que es al azar y puede traer «45».
+    expect((n.rendered_sms ?? '').replace(n.code, '')).not.toMatch(/45|US/);
   });
   it('código estable y, si choca, usa el sufijo', async () => {
     const id = randomUUID();

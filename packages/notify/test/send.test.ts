@@ -20,7 +20,9 @@ describe('send', () => {
     expect(push).toHaveBeenCalledExactlyOnceWith({
       user_id: ME, body: 'MSG_PUSH_GENERIC {}', data: { notification_id: r.notification.id },
     });
-    expect(JSON.stringify(push.mock.calls)).not.toMatch(/450|USD|MSG_X/);
+    // Sin el id: un UUID al azar puede contener «450».
+    const sent = JSON.stringify(push.mock.calls).replaceAll(r.notification.id, '');
+    expect(sent).not.toMatch(/450|USD|MSG_X/);
     expect(JSON.stringify(push.mock.calls)).not.toContain(r.notification.code);
   });
   it('SMS simulado: solo MSG_SMS_GENERIC con el código', async () => {

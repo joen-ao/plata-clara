@@ -6,9 +6,11 @@ Borrador técnico a partir de SPEC §5. Adriana ajusta la narración.
 
 1. `pnpm demo:reset` (o "Reiniciar demo" en `/demo`).
 2. En `/demo`: adaptador `mock` y caso gemelo con ROS inactivo.
-3. Celular con sesión de Yorgelis; documentos de `synthetic/` en el celular **sin editar ni recomprimir** (si cambian los bytes, no hay caché). Guardar los PDF o JPG en Archivos es lo más seguro.
+3. Celular con sesión de Yorgelis; documentos de `synthetic/` en el celular **sin editar ni recomprimir** (si cambian los bytes, no hay caché). La galería de iOS conserva los bytes exactos (probado en simulador). Guarda las facturas en un álbum: la mala y la buena se ven iguales en miniatura.
 4. Segunda pantalla o ventana con sesión de la **gemela** para el momento ROS.
-5. Mac y celular en el mismo hotspot; el SMS falso se copia desde `/demo`.
+5. Mac y celular en el mismo hotspot; el SMS falso se copia desde `/demo` y se pega con el botón de la app.
+6. Deja la app abierta y el celular desbloqueado: no hay push remoto.
+7. Con Apple ID gratuito la app vence a los 7 días: instálala pocos días antes.
 
 ## Guion
 

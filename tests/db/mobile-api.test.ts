@@ -404,7 +404,8 @@ describe('F1 · pagador inesperado', () => {
     expect(rest).toEqual([]);
     expect(n).toMatchObject({ fields: { payer_name: 'Carla Méndez' }, related_entity: { type: 'movement', id: carla }, channels: ['in_app', 'push'] });
     expect(pushes).toHaveLength(1);
-    expect(JSON.stringify(pushes)).not.toMatch(/120|Carla|Brightline/);
+    // Sin identificadores: un UUID al azar puede contener «120».
+    expect(JSON.stringify(pushes).replace(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/g, '')).not.toMatch(/120|Carla|Brightline/);
 
     const money = () => admin`select (select jsonb_agg(a order by id) from public.accounts a) as a, (select jsonb_agg(h order by id) from public.holds h) as h,
       (select jsonb_agg(to_jsonb(m) - 'income_source_id' order by id) from public.movements m) as m, (select jsonb_agg(c order by id) from public.cases c) as c`;
