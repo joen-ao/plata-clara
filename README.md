@@ -91,8 +91,8 @@ sequenceDiagram
     participant S as compliance (aislado)
     participant H as holds (público)
     actor Y as Usuaria
-    A->>C: Marca ROS o escala
-    C->>S: Escribe en el registro segregado
+    A->>C: Escala el caso o marca ROS
+    C->>S: El ROS va al registro segregado
     Note over H: Ninguna fila cambia
     Note over Y: Sin evento, sin aviso, 0 píxeles
     A->>C: Aprueba con código de un solo uso
@@ -118,35 +118,18 @@ Si la IA falla o tarda, hay reglas fijas: el veredicto de estafa nunca la espera
 ## Arquitectura
 
 ```mermaid
-flowchart LR
-    subgraph Personas
-        Y[Usuaria]
-        A[Analista]
-    end
-    subgraph Apps
-        M[App móvil<br/>Expo · iOS y web]
-        O[Consola + API<br/>Next.js]
-    end
-    subgraph Paquetes
-        CORE[core<br/>Zod · catálogo · reglas]
-        AI[ai<br/>Claude + guardas + caché]
-        NOT[notify<br/>códigos HMAC]
-        MCP[belo-mcp<br/>BeloPort]
-    end
-    subgraph Postgres
-        PUB[(public<br/>RLS)]
-        COM[(compliance<br/>aislado)]
-    end
-    Y --> M --> O
-    A --> O
-    O --> CORE
-    O --> AI
-    O --> NOT
-    O --> MCP
-    MCP --> PUB
-    NOT --> PUB
-    O -. solo interruptor de demo .-> COM
-    PUB -- Realtime --> M
+flowchart TD
+    usuaria["Usuaria"] --> app["App móvil (Expo)"]
+    analista["Analista"] --> ops["Consola y API (Next.js)"]
+    app --> ops
+    ops --> core["core: Zod, catálogo y reglas"]
+    ops --> ai["ai: Claude con guardas y caché"]
+    ops --> notify["notify: códigos HMAC"]
+    ops --> mcp["belo-mcp: BeloPort"]
+    notify --> pub[("public con RLS")]
+    mcp --> pub
+    ops -.->|"solo interruptor de demo"| comp[("compliance aislado")]
+    pub -.->|"tiempo real"| app
 ```
 
 - **Separación de poderes en la base.** Cuatro roles de servicio: `pc_console` emite códigos de aprobación y `pc_belo_mock` los consume; ninguno hace ambas cosas. `pc_compliance` es el único que entra a `compliance` y no lee retenciones. `pc_user_agent`, el de los agentes, no tiene acceso a `compliance`.
