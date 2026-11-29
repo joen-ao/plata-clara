@@ -15,12 +15,11 @@ export default async function ExpedientesPage({ searchParams }: { searchParams: 
   const [list, contacts] = await Promise.all([listExpedientes(db, filter), filter === 'pending_review' ? listPendingContacts(db) : []]);
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <h1 className="text-xl font-semibold tracking-tight">{COPY.files.title}</h1>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="t-page">{COPY.files.title}</h1>
         <FilterTabs label={COPY.files.title} items={ExpedienteFilter.options.map((f) => [f, COPY.files.filters[f]] as const)} current={filter} href={(f) => `/expedientes?estado=${f}`} />
       </div>
-      <Expedientes key={filter} filter={filter} initial={list} />
-      {filter === 'pending_review' ? <PendingContacts initial={contacts} /> : null}
+      <Expedientes key={filter} filter={filter} initial={list} aside={filter === 'pending_review' ? <PendingContacts initial={contacts} /> : null} />
     </>
   );
 }

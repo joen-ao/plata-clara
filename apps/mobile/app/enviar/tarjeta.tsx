@@ -1,11 +1,12 @@
+import { File, Paths } from 'expo-file-system';
 import { Redirect } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
-import { View, type HostInstance } from 'react-native';
+import { StyleSheet, View, type HostInstance } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { SimulatedBadge } from '../../components/Badge';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
+import { Card, End } from '../../components/Card';
 import { Choice } from '../../components/Choice';
 import { FamilyCard, type FamilyCardProps } from '../../components/FamilyCard';
 import { Screen } from '../../components/Screen';
@@ -16,6 +17,19 @@ import { useAction } from '../../lib/hooks';
 import { useSession } from '../../lib/session';
 import { t } from '../../lib/t';
 import { bogotaDate } from '../../lib/today';
+
+/** iOS muestra el nombre del archivo al compartir: uno legible en vez de un identificador. */
+const named = async (uri: string): Promise<string> => {
+  if (!uri.startsWith('file:')) return uri;
+  try {
+    const out = new File(Paths.cache, 'tarjeta-familiar.png');
+    if (out.exists) out.delete();
+    await new File(uri).copy(out);
+    return out.uri;
+  } catch {
+    return uri;
+  }
+};
 
 export default function Tarjeta() {
   const { firstName } = useSession();
@@ -30,15 +44,21 @@ export default function Tarjeta() {
     action.run(async () => {
       if (!(await Sharing.isAvailableAsync())) return setUnavailable(true);
       const uri = await captureRef(ref, { format: 'png', quality: 1, result: 'tmpfile' });
-      await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png' });
+      await Sharing.shareAsync(await named(uri), { mimeType: 'image/png', UTI: 'public.png' });
     });
 
   return (
     <Screen title={t('UI_CARD_TITLE')} back aside={<SimulatedBadge />}>
       <View ref={ref} collapsable={false}>
         <FamilyCard status={status} senderFirstName={firstName} date={bogotaDate(Date.now())} />
+        <View style={styles.brand}>
+          <Txt variant="button" color="onNight" maxFontSizeMultiplier={1}>
+            {t('UI_APP_NAME')}
+          </Txt>
+        </View>
       </View>
       <Choice
+        look="tabs"
         label={t('UI_CARD_TITLE')}
         value={status}
         onChange={setStatus}
@@ -46,13 +66,16 @@ export default function Tarjeta() {
       />
       {unavailable ? (
         <Card tone="warn">
-          <Txt color="warn" accessibilityRole="alert">
+          <Txt weight={500} color="warn" accessibilityRole="alert">
             {t('UI_CARD_UNAVAILABLE')}
           </Txt>
         </Card>
       ) : null}
-      {action.error ? <ErrorNote id={action.error} /> : null}
-      <Button label={t('UI_CARD_SHARE')} icon="send" busy={action.busy} onPress={share} />
+      <End>
+        {action.error ? <ErrorNote id={action.error} /> : null}
+        <Button label={t('UI_CARD_SHARE')} busy={action.busy} onPress={share} />
+      </End>
     </Screen>
   );
 }
+const styles = StyleSheet.create({ brand: { position: 'absolute', top: 26, left: 26, pointerEvents: 'none' } });

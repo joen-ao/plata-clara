@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/.next/**', '**/dist/**', '**/dist-web/**', '**/.expo/**', '**/next-env.d.ts', 'apps/mobile/*.config.js'] },
+  { ignores: ['**/node_modules/**', '**/.next/**', '**/dist/**', '**/dist-web/**', '**/.expo/**', '**/next-env.d.ts', 'apps/mobile/*.config.js', 'apps/mobile/plugins/**', 'apps/mobile/ios/**', 'apps/mobile/android/**'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

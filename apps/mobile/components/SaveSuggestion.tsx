@@ -33,35 +33,37 @@ export function SaveSuggestionCard({ suggestion }: { suggestion: Suggestion | nu
 
   if (done)
     return (
-      <Card tone="mint" style={styles.done}>
-        <Icon name="jar" size={28} color={theme.color.brand} />
-        <View style={styles.flex} accessibilityLiveRegion="polite">
-          <Txt variant="strong">{renderReceived(done)}</Txt>
-        </View>
+      <Card>
         <SimulatedBadge />
+        <View style={styles.done}>
+          <View style={styles.bubble}>
+            <Icon name="jar" color={theme.color.violet} />
+          </View>
+          <View style={styles.flex} accessibilityLiveRegion="polite">
+            <Txt variant="row">{renderReceived(done)}</Txt>
+          </View>
+        </View>
       </Card>
     );
   if (suggestion === null) return null;
   return (
     <Card>
-      <View style={styles.head}>
-        <View style={styles.bubble}>
-          <Icon name="jar" size={24} color={theme.color.warn} />
-        </View>
-        <SimulatedBadge />
-      </View>
-      <Txt variant="heading" accessibilityRole="text">
+      <SimulatedBadge />
+      <Txt variant="display" accessibilityRole="text" style={styles.ask}>
         {t('MSG_SAVE_SUGGEST', { percent: suggestion.percent, amount: suggestion.amount })}
       </Txt>
       {action.error ? <ErrorNote id={action.error} /> : null}
-      <Button label={t('UI_SAVE_YES')} busy={action.busy} onPress={() => answer(suggestion, true)} />
-      <Button label={t('UI_SAVE_NO')} tone="ghost" disabled={action.busy} onPress={() => answer(suggestion, false)} />
+      <View style={styles.pair}>
+        <Button grow small label={t('UI_SAVE_NO')} tone="secondary" disabled={action.busy} onPress={() => answer(suggestion, false)} />
+        <Button grow small label={t('UI_SAVE_YES')} busy={action.busy} onPress={() => answer(suggestion, true)} />
+      </View>
     </Card>
   );
 }
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  bubble: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme.color.warnBg, alignItems: 'center', justifyContent: 'center' },
-  done: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 14 },
+  ask: { fontSize: 22, lineHeight: 27, letterSpacing: -0.77 },
+  pair: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  bubble: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme.color.lilac, alignItems: 'center', justifyContent: 'center' },
+  done: { flexDirection: 'row', alignItems: 'center', gap: 14 },
 });

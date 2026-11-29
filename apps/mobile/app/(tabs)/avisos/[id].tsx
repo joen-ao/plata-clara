@@ -1,19 +1,25 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { Amount } from '../../../components/Amount';
+import { CodeRingsArt } from '../../../components/Art';
 import { Button } from '../../../components/Button';
-import { Card } from '../../../components/Card';
+import { Card, End } from '../../../components/Card';
+import { Night } from '../../../components/Night';
 import { Screen } from '../../../components/Screen';
 import { ErrorState, Skeleton } from '../../../components/States';
 import { Txt } from '../../../components/Txt';
 import { api } from '../../../lib/api';
 import { noticeTarget, noticeText } from '../../../lib/notice';
 import { invalidate, useResource } from '../../../lib/resource';
+import { useRoom } from '../../../lib/room';
 import { t } from '../../../lib/t';
-import { theme } from '../../../lib/theme';
+
+const label = (code: string): string => t('MSG_NOTICE_CODE_LABEL', { notice_code: code });
 
 export default function Aviso() {
   const router = useRouter();
+  const { room } = useRoom();
   const { id } = useLocalSearchParams<{ id: string }>();
   const res = useResource('notices', ['notices'], api.notices);
   const notice = res.data?.notices.find((n) => n.id === id);
@@ -39,32 +45,35 @@ export default function Aviso() {
       ) : null}
       {notice ? (
         <>
-          <Card>
-            <Txt variant="small" color="soft">
+          <Card style={styles.notice}>
+            <Txt variant="small" color="faint">
               {t('UI_DATETIME', { when: notice.sent_at })}
             </Txt>
-            <Txt variant="heading" accessibilityRole="text">
-              {noticeText(notice)}
-            </Txt>
+            <Txt variant="lead">{noticeText(notice)}</Txt>
           </Card>
-          <View style={styles.code} accessible accessibilityLabel={t('MSG_NOTICE_CODE_LABEL', { notice_code: notice.code })}>
-            <Txt variant="hero" center selectable style={styles.codeText}>
-              {notice.code}
-            </Txt>
-            <Txt variant="small" center>
-              {t('MSG_NOTICE_CODE_LABEL', { notice_code: notice.code })}
-            </Txt>
-          </View>
-          <Txt variant="small" color="soft" center>
+          <Night art={<CodeRingsArt />} style={styles.code}>
+            <View accessible accessibilityLabel={label(notice.code)} style={styles.codeText}>
+              <Txt center color="onNightSoft">
+                {label(notice.code).replace(notice.code, '').trim()}
+              </Txt>
+              <Amount value={notice.code} max={46} room={room - 44} color="mint" center spacing={-0.02} />
+            </View>
+          </Night>
+          <Txt color="soft" center>
             {t('MSG_NOTICE_FOOTER')}
           </Txt>
-          {target === null ? null : <Button label={t('UI_NOTICE_OPEN')} onPress={() => router.push(target)} />}
+          {target === null ? null : (
+            <End>
+              <Button label={t('UI_NOTICE_OPEN')} onPress={() => router.push(target)} />
+            </End>
+          )}
         </>
       ) : null}
     </Screen>
   );
 }
 const styles = StyleSheet.create({
-  code: { backgroundColor: theme.color.mango, borderRadius: theme.radius, paddingVertical: 30, paddingHorizontal: 16, gap: 6 },
-  codeText: { letterSpacing: 2 },
+  notice: { gap: 10 },
+  code: { minHeight: 150, paddingVertical: 34, justifyContent: 'center' },
+  codeText: { alignItems: 'center', gap: 12 },
 });

@@ -1,6 +1,7 @@
 import type { DocKind, DocRequirement, IncomeType } from '@plata-clara/core';
 import * as Crypto from 'expo-crypto';
 import * as DocumentPicker from 'expo-document-picker';
+import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { Image } from 'react-native';
 import type { z } from 'zod';
@@ -21,16 +22,31 @@ export const KIND_BY_DOC: Record<DocRequirement['doc_id'], Kind> = {
   DOC_INVOICE_PERIOD: 'invoice', DOC_CONTRACT: 'contract', DOC_PAYSLIP_PERIOD: 'payslip', DOC_FAMILY_DECLARATION: 'other', DOC_SALE_PROOF: 'sale_receipt',
 };
 
-/** XHR y no fetch: lee `file://` en iOS y Android igual que `blob:` en web, sin tocar los bytes. */
-const readBytes = (uri: string): Promise<ArrayBuffer> =>
-  new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', uri);
-    xhr.responseType = 'arraybuffer';
-    xhr.onload = () => (xhr.response instanceof ArrayBuffer && xhr.response.byteLength > 0 ? resolve(xhr.response) : reject(new ApiError('MSG_GENERIC_ERROR')));
-    xhr.onerror = () => reject(new ApiError('MSG_GENERIC_ERROR'));
-    xhr.send();
+const READ_TIMEOUT_MS = 15_000;
+
+/** En el celular, `file://` se lee con expo-file-system: XHR y fetch de React Native no lo soportan y se cuelgan. */
+const readBytes = async (uri: string): Promise<ArrayBuffer> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new ApiError('MSG_GENERIC_ERROR')), READ_TIMEOUT_MS);
   });
+  const read = async (): Promise<ArrayBuffer> => {
+    if (uri.startsWith('file:')) {
+      const bytes = await new File(uri).bytes();
+      return bytes.slice().buffer;
+    }
+    return (await fetch(uri)).arrayBuffer();
+  };
+  try {
+    const bytes = await Promise.race([read(), late]);
+    if (bytes.byteLength === 0) throw new ApiError('MSG_GENERIC_ERROR');
+    return bytes;
+  } catch {
+    throw new ApiError('MSG_GENERIC_ERROR');
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
 const toResult = async (uri: string): Promise<PickResult> => {
   const bytes = await readBytes(uri);

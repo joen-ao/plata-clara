@@ -45,8 +45,8 @@ export function RosSwitch({ caseId, alias }: { caseId: string; alias: string }) 
   };
 
   return (
-    <div>
-      <div className="flex items-center gap-3">
+    <>
+      <div className="flex items-center gap-4">
         <button
           type="button"
           role="switch"
@@ -54,16 +54,18 @@ export function RosSwitch({ caseId, alias }: { caseId: string; alias: string }) 
           aria-labelledby={`${id}-l`}
           disabled={filed === null || busy}
           onClick={() => void toggle()}
-          className={cx('relative h-7 w-12 rounded-full border transition-colors disabled:opacity-50', filed ? 'border-accent bg-accent' : 'border-line-strong bg-line')}
+          className={cx('relative h-11 w-19 shrink-0 rounded-full border-2 transition-colors disabled:opacity-60', filed ? 'border-mint bg-mint' : 'border-night-soft bg-night')}
         >
-          <span className={cx('absolute top-0.5 left-0.5 size-5.5 rounded-full bg-white shadow transition-transform', filed && 'translate-x-5')} />
+          <span className={cx('absolute top-[3px] left-[3px] size-[34px] rounded-full transition-transform', filed ? 'translate-x-8 bg-night' : 'bg-night-soft')} />
         </button>
-        <span id={`${id}-l`} className="font-medium">{T.ros}</span>
-        <span className="text-muted">{alias} · {filed === null ? '…' : filed ? T.rosOn : T.rosOff}</span>
+        <div className="min-w-0">
+          <p id={`${id}-l`} className="t-page">{T.ros}</p>
+          <p className="text-night-soft">{alias} · {filed === null ? '…' : filed ? T.rosOn : T.rosOff}</p>
+        </div>
       </div>
-      <p className="mt-2 max-w-prose text-muted">{T.rosHint}</p>
-      <p role="alert" className="min-h-5 text-sm text-danger">{error ? T.failed : ''}</p>
-    </div>
+      <p className="text-[15px] leading-[22px] text-night-soft">{T.rosHint}</p>
+      <p role="alert" className={error ? 'rounded-tile bg-danger-soft px-4 py-3 font-medium text-danger' : 'sr-only'}>{error ? T.failed : ''}</p>
+    </>
   );
 }
 
@@ -85,15 +87,15 @@ export function ResetButton() {
   };
   return (
     <>
-      <p className="text-muted">{T.resetHint}</p>
-      <div className="mt-3 flex items-center gap-3">
+      <p className="text-body">{T.resetHint}</p>
+      <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setConfirm(true)} disabled={state === 'busy'}>{state === 'busy' ? T.resetting : T.reset}</Button>
-        <p role="status" className={state === 'failed' ? 'text-danger' : 'text-accent'}>{state === 'done' ? T.resetDone : state === 'failed' ? T.failed : ''}</p>
+        <p role="status" className={cx('font-medium', state === 'failed' ? 'text-danger' : 'text-accent')}>{state === 'done' ? T.resetDone : state === 'failed' ? T.failed : ''}</p>
       </div>
       {confirm ? (
         <Dialog title={T.reset} onClose={() => setConfirm(false)}>
-          <p className="text-muted">{T.resetConfirm}</p>
-          <div className="mt-4 flex gap-2">
+          <p className="text-base leading-6 text-body">{T.resetConfirm}</p>
+          <div className="flex flex-wrap gap-2.5">
             <Button variant="primary" onClick={() => void run()}>{T.reset}</Button>
             <Button onClick={() => setConfirm(false)}>{COPY.decision.cancel}</Button>
           </div>
@@ -127,15 +129,15 @@ export function EventButtons() {
     <div>
       <div className="flex flex-wrap gap-2">
         {list.map(([label, event]) => (
-          <Button key={label} disabled={state === 'busy'} onClick={() => void fire(event)}>{label}</Button>
+          <Button key={label} className="h-auto min-h-11 py-2 whitespace-normal" disabled={state === 'busy'} onClick={() => void fire(event)}>{label}</Button>
         ))}
       </div>
-      <p role="status" className="mt-2 min-h-5 text-sm text-muted">{state === 'done' ? T.eventDone : state === 'failed' ? T.failed : ''}</p>
+      <p role="status" className={cx('font-medium', (state === 'done' || state === 'failed') && 'mt-3', state === 'failed' ? 'text-danger' : 'text-accent')}>{state === 'done' ? T.eventDone : state === 'failed' ? T.failed : ''}</p>
     </div>
   );
 }
 
 export function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
-  return <Button onClick={() => void navigator.clipboard.writeText(text).then(() => setDone(true), () => setDone(false))}>{done ? T.copied : T.copy}</Button>;
+  return <Button variant="white" onClick={() => void navigator.clipboard.writeText(text).then(() => setDone(true), () => setDone(false))}>{done ? T.copied : T.copy}</Button>;
 }

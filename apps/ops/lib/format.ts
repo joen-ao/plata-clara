@@ -28,9 +28,11 @@ export const period = (p: string) => {
   return `${MONTHS[Number(m) - 1] ?? p} de ${y ?? ''}`.trim();
 };
 
-export const compared = (v: ComparedValue) => {
+/** Los únicos números sueltos son montos, en la moneda del pago. */
+export const compared = (v: ComparedValue, currency = 'USD') => {
   if (v === null) return '—';
   if (typeof v === 'object') return money(v);
+  if (typeof v === 'number') return money({ value: v, currency });
   if (typeof v === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v)) return period(v);
   return String(v);
 };

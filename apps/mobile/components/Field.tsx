@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { face } from '../lib/face';
 import { theme } from '../lib/theme';
 import { Txt } from './Txt';
 
@@ -8,9 +9,11 @@ interface Props extends Omit<TextInputProps, 'style'> {
   hint?: string;
   /** Texto del catálogo que pide completar o corregir. */
   flag?: string | undefined;
+  /** Alto mínimo del campo de varios renglones. */
+  tall?: number;
 }
 
-export function Field({ label, hint, flag, multiline = false, onFocus, onBlur, ...rest }: Props) {
+export function Field({ label, hint, flag, multiline = false, tall = 132, onFocus, onBlur, ...rest }: Props) {
   const [focused, setFocused] = useState(false);
   return (
     <View style={styles.root}>
@@ -20,6 +23,7 @@ export function Field({ label, hint, flag, multiline = false, onFocus, onBlur, .
         multiline={multiline}
         accessibilityLabel={flag === undefined ? label : `${label}. ${flag}`}
         placeholderTextColor={theme.color.soft}
+        selectionColor={theme.color.violet}
         onFocus={(e) => {
           setFocused(true);
           onFocus?.(e);
@@ -28,15 +32,15 @@ export function Field({ label, hint, flag, multiline = false, onFocus, onBlur, .
           setFocused(false);
           onBlur?.(e);
         }}
-        style={[styles.input, multiline ? styles.multiline : null, flag === undefined ? null : styles.flagged, focused ? styles.focused : null]}
+        style={[styles.input, face(400), multiline ? [styles.multiline, { minHeight: tall }] : null, flag === undefined ? null : styles.flagged, focused ? styles.focused : null]}
       />
       {flag === undefined ? null : (
-        <Txt variant="label" color="warn">
+        <Txt variant="small" weight={600} color="warn">
           {flag}
         </Txt>
       )}
       {hint === undefined ? null : (
-        <Txt variant="small" color="soft">
+        <Txt variant="small" color="faint">
           {hint}
         </Txt>
       )}
@@ -44,12 +48,12 @@ export function Field({ label, hint, flag, multiline = false, onFocus, onBlur, .
   );
 }
 const styles = StyleSheet.create({
-  root: { gap: 6 },
+  root: { gap: 8 },
   input: {
-    minHeight: theme.touch, borderRadius: theme.radiusSm, borderWidth: 1.5, borderColor: theme.color.line, backgroundColor: theme.color.card,
-    paddingHorizontal: 16, paddingVertical: 13, fontSize: theme.font.body, color: theme.color.ink, ...Platform.select({ web: { outlineStyle: 'none' as never }, default: {} }),
+    minHeight: 54, borderRadius: theme.radiusSm, borderWidth: 1.5, borderColor: theme.color.line, backgroundColor: theme.color.card,
+    paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: theme.color.ink, ...Platform.select({ web: { outlineStyle: 'none' as never }, default: {} }),
   },
-  multiline: { minHeight: 132, textAlignVertical: 'top' },
-  flagged: { borderColor: theme.color.mangoDeep, backgroundColor: theme.color.warnBg },
-  focused: { borderColor: theme.color.brand },
+  multiline: { textAlignVertical: 'top', lineHeight: 22 },
+  flagged: { borderColor: theme.color.warnLine, backgroundColor: theme.color.warnBg },
+  focused: { borderColor: theme.color.violet },
 });

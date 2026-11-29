@@ -1,10 +1,12 @@
 import { mobile } from '@plata-clara/core';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
+import { Amount } from '../../components/Amount';
+import { AmountField } from '../../components/AmountField';
 import { SimulatedBadge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
-import { Field } from '../../components/Field';
 import { Screen } from '../../components/Screen';
 import { ErrorState, Skeleton } from '../../components/States';
 import { Txt } from '../../components/Txt';
@@ -13,12 +15,14 @@ import { checkSend } from '../../lib/amount';
 import { drafts } from '../../lib/drafts';
 import { money } from '../../lib/labels';
 import { useResource } from '../../lib/resource';
+import { useRoom } from '../../lib/room';
 import { t } from '../../lib/t';
 
 const accepts = (amount_usd: number) => mobile.RemittancePreviewReq.safeParse({ amount_usd, beneficiary_id: 'seed-mama' }).success;
 
 export default function Enviar() {
   const router = useRouter();
+  const { room } = useRoom();
   const res = useResource('money', ['money'], api.moneySummary);
   const [raw, setRaw] = useState('');
   const usd = res.data?.balances.find((b) => b.currency === 'USD')?.available ?? null;
@@ -46,13 +50,14 @@ export default function Enviar() {
       {res.data === null && res.error ? <ErrorState id={res.error} onRetry={res.reload} /> : null}
       {usd ? (
         <>
-          <Card tone="mint">
-            <Txt variant="label">{t('UI_BALANCE_AVAILABLE')}</Txt>
-            <Txt variant="display">{money(usd)}</Txt>
+          <AmountField label={t('UI_SEND_AMOUNT')} value={raw} onChangeText={setRaw} flag={flag} />
+          <Card style={styles.available}>
+            <Txt color="soft">{t('UI_BALANCE_AVAILABLE')}</Txt>
+            <Amount value={money(usd)} max={17} room={room - 40} />
           </Card>
-          <Field label={t('UI_SEND_AMOUNT')} value={raw} onChangeText={setRaw} inputMode="decimal" maxLength={10} flag={flag} autoFocus />
         </>
       ) : null}
     </Screen>
   );
 }
+const styles = StyleSheet.create({ available: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' } });

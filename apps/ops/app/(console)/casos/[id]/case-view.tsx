@@ -7,7 +7,7 @@ import { DecisionDialog } from '@/components/decision-dialog';
 import { DocumentCard } from '@/components/documents';
 import { SourceFacts } from '@/components/source-facts';
 import { CaseStatusBadge } from '@/components/status';
-import { Badge, Button, cx, Empty, Facts, Icon, Panel } from '@/components/ui';
+import { Badge, Button, cx, Empty, Facts, Icon, Note, Panel } from '@/components/ui';
 import { usePoll } from '@/components/use-poll';
 import { api } from '@/lib/api-client';
 import { canEscalate } from '@/lib/case-rules';
@@ -49,21 +49,21 @@ export function CaseView({ initial }: { initial: CaseDetailRes }) {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <Link href="/casos" prefetch={false} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
+          <Link href="/casos" prefetch={false} className="inline-flex min-h-6 items-center gap-1 font-medium text-accent hover:text-accent-strong">
             {Icon.back}
             {D.back}
           </Link>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-xl font-semibold tracking-tight">
-              <span className="tnum">{money(m.amount)}</span> <span className="font-normal text-muted">· {c.user_alias}</span>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1">
+            <h1 className="flex flex-wrap items-baseline gap-x-3.5 break-words">
+              <span className="t-page tnum">{money(m.amount)}</span> <span className="text-lg text-muted">{c.user_alias}</span>
             </h1>
             <span role="status" data-testid="case-status"><CaseStatusBadge status={c.status} decision={c.decision} /></span>
           </div>
         </div>
         {closed ? null : (
-          <div className="ml-auto flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 max-sm:w-full sm:flex sm:flex-wrap">
             <Button variant="primary" onClick={() => setAction('approved')}>{COPY.actions.approved}</Button>
             <Button onClick={() => setAction('more_info')}>{COPY.actions.more_info}</Button>
             <Button onClick={() => setAction('escalated')} disabled={!canEscalate(c.status, c.hold_status)} title={canEscalate(c.status, c.hold_status) ? undefined : COPY.decision.escalateNeedsReview}>{COPY.actions.escalated}</Button>
@@ -72,20 +72,19 @@ export function CaseView({ initial }: { initial: CaseDetailRes }) {
         )}
       </div>
 
-      {openFailed ? <p role="alert" className="mb-3 rounded-md bg-danger-soft px-3 py-2 text-sm text-danger">{D.openFailed}</p> : null}
-      {stale ? <p role="status" className="mb-3 text-sm text-warn">{COPY.inbox.stale}</p> : null}
+      {openFailed ? <Note tone="danger" role="alert" className="mb-4">{D.openFailed}</Note> : null}
+      {stale ? <Note tone="warn" role="status" className="mb-4">{COPY.inbox.stale}</Note> : null}
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(250px,290px)_minmax(0,1fr)_minmax(290px,360px)]">
-        <div className="grid gap-4">
-          <Panel title={D.clock}>
-            <p className={cx('tnum text-2xl font-semibold tracking-tight', overEta && 'text-danger')}>{duration(c.elapsed_minutes)}</p>
-            <p className="text-muted">
-              {D.eta}: {duration(c.eta_minutes)}
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] xl:grid-cols-[minmax(0,351fr)_minmax(0,562fr)_minmax(0,391fr)]">
+        <div className="grid gap-5">
+          <section className="night flex flex-col gap-1.5 rounded-card p-[22px]">
+            <h2 className="text-night-soft">{D.clock}</h2>
+            <p className="tnum text-[40px] leading-[44px] font-bold tracking-[-0.05em]">{duration(c.elapsed_minutes)}</p>
+            {overEta ? <p><Badge tone="warn" small>{COPY.inbox.overEta}</Badge></p> : null}
+            <p className="text-night-soft">
+              {D.eta}: {duration(c.eta_minutes)} · {COPY.holdSeenByUser}: <span className="font-semibold text-white" data-testid="hold-status">{COPY.hold[c.hold_status]}</span>
             </p>
-            <p className="mt-2 text-muted">
-              {COPY.holdSeenByUser}: <span className="font-medium text-ink" data-testid="hold-status">{COPY.hold[c.hold_status]}</span>
-            </p>
-          </Panel>
+          </section>
           <Panel title={D.movement}>
             <Facts
               items={[
@@ -95,16 +94,18 @@ export function CaseView({ initial }: { initial: CaseDetailRes }) {
                 [D.received, dateTime(m.occurred_at)],
               ]}
             />
-            <h3 className="mt-3 border-t border-line pt-3 text-xs font-medium text-muted">{D.requested}</h3>
-            <ul className="mt-1 grid gap-1">
-              {c.required_docs.map((d) => (
-                <li key={d.doc_id}>{describeDoc(d)}</li>
-              ))}
-            </ul>
+            <div className="rounded-tile bg-sunken px-4 py-3.5">
+              <h3 className="text-[13px] text-muted">{D.requested}</h3>
+              <ul className="grid gap-1">
+                {c.required_docs.map((d) => (
+                  <li key={d.doc_id}>{describeDoc(d)}</li>
+                ))}
+              </ul>
+            </div>
             {c.missing_item ? (
-              <p className="mt-2 rounded bg-warn-soft px-2 py-1.5 text-warn">
+              <Note tone="warn" icon={false}>
                 {D.missing}: {describeDoc(c.missing_item)}
-              </p>
+              </Note>
             ) : null}
           </Panel>
           <Panel
@@ -119,67 +120,89 @@ export function CaseView({ initial }: { initial: CaseDetailRes }) {
           </Panel>
         </div>
 
-        <div className="grid gap-4">
+        <div className="grid gap-5">
           <Panel title={D.coherence}>
             {data.discrepancies.length + data.matches.length === 0 ? <Empty>{D.noCoherence}</Empty> : null}
             {data.discrepancies.length > 0 ? (
-              <ul className="mb-2 grid gap-2">
+              <ul className="grid gap-2.5">
                 {data.discrepancies.map((d, i) => (
-                  <li key={`${d.code}-${i}`} className="rounded-md bg-warn-soft px-3 py-2">
-                    <p className="flex flex-wrap items-center gap-2 font-medium text-warn">
+                  <li key={`${d.code}-${i}`} className="rounded-tile bg-warn-soft p-4 text-warn">
+                    {d.user_acknowledged ? <Badge small className="mb-2.5 bg-white text-warn">{D.acknowledged}</Badge> : null}
+                    <p className="flex items-center gap-2 font-semibold">
                       {Icon.warn}
                       {COPY.field[d.code.toLowerCase()] ?? d.code}
-                      {d.user_acknowledged ? <span className="rounded bg-surface px-1.5 py-0.5 text-xs">{D.acknowledged}</span> : null}
                     </p>
-                    <p className="mt-0.5 break-words">
-                      {D.docValue}: <b className="font-semibold">{compared(d.doc_value)}</b> · {D.movementValue}: <b className="font-semibold">{compared(d.movement_value)}</b>
-                    </p>
+                    <dl className="mt-1.5 grid grid-cols-2 gap-x-4">
+                      {([[D.docValue, d.doc_value], [D.movementValue, d.movement_value]] as const).map(([k, v]) => (
+                        <div key={k} className="min-w-0">
+                          <dt className="text-[13px]">{k}</dt>
+                          <dd className="tnum text-[20px] leading-7 font-bold tracking-[-0.03em] break-words text-ink">{compared(v)}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </li>
                 ))}
               </ul>
             ) : null}
             {data.matches.length > 0 ? (
-              <ul className="divide-y divide-line">
+              <ul className="grid gap-2.5 sm:grid-cols-2">
                 {data.matches.map((x, i) => (
-                  <li key={`${x.field}-${i}`} className="flex items-center gap-2 py-1.5">
-                    <span className="text-accent">{Icon.check}</span>
-                    <span className="text-muted">{COPY.field[x.field.toLowerCase()] ?? x.field}</span>
-                    <span className="ml-auto text-right font-medium break-words">{compared(x.doc_value)}</span>
+                  <li key={`${x.field}-${i}`} className="min-w-0 rounded-tile bg-accent-soft px-4 py-3.5 text-accent-strong">
+                    <p className="text-[13px]">{COPY.field[x.field.toLowerCase()] ?? x.field}</p>
+                    <p className="flex items-center gap-2 text-lg leading-7 font-bold tracking-[-0.03em]">
+                      <span className="tnum min-w-0 break-words">{compared(x.doc_value)}</span>
+                      {Icon.check}
+                    </p>
                   </li>
                 ))}
               </ul>
             ) : null}
           </Panel>
-          <Panel title={D.documents}>
-            {data.documents.length === 0 ? <Empty>{D.noDocuments}</Empty> : <div className="grid gap-3">{data.documents.map((d) => <DocumentCard key={d.id} doc={d} />)}</div>}
-          </Panel>
+          {data.documents.length === 0 ? (
+            <Panel title={D.documents}><Empty>{D.noDocuments}</Empty></Panel>
+          ) : (
+            <section className="grid gap-5">
+              <h2 className="sr-only">{D.documents}</h2>
+              {data.documents.map((d) => <DocumentCard key={d.id} doc={d} />)}
+            </section>
+          )}
           {c.user_note ? (
-            <Panel title={D.note} aside={<span className="text-xs text-muted">{D.noteHint}</span>}>
-              <p className="break-words whitespace-pre-wrap">{c.user_note}</p>
+            <Panel title={D.note} aside={<span className="text-[13px] text-muted">{D.noteHint}</span>}>
+              <p className="rounded-tile bg-sunken px-4 py-3.5 break-words whitespace-pre-wrap">{c.user_note}</p>
             </Panel>
           ) : null}
         </div>
 
-        <div className="grid gap-4">
-          <Panel title={D.summary} aside={data.ai_summary ? <Badge tone="ai">{D.summaryBadge}</Badge> : null}>
+        <div className="grid items-start gap-5 md:col-span-2 md:grid-cols-2 xl:col-span-1 xl:grid-cols-1">
+          <Panel
+            title={D.summary}
+            eyebrow={data.ai_summary ? <span className="rounded-full bg-accent-soft px-3 py-1.5 text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-accent-strong uppercase">{D.summaryBadge}</span> : null}
+          >
             {data.ai_summary ? (
               <>
-                <p className="break-words whitespace-pre-line">{data.ai_summary.summary}</p>
-                <ul className="mt-3 grid gap-1.5">
+                <p className="leading-[22px] break-words whitespace-pre-line">{data.ai_summary.summary}</p>
+                <ul className="grid gap-2.5">
                   {data.ai_summary.checklist.map((x, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <Badge tone={x.status === 'ok' ? 'accent' : 'warn'}>{COPY.checklist[x.status]}</Badge>
-                      <span className="min-w-0 break-words">{x.item}</span>
+                    <li key={i} className="flex items-start gap-2.5">
+                      <Badge tone={x.status === 'ok' ? 'accent' : 'warn'} small>{COPY.checklist[x.status]}</Badge>
+                      <span className="mt-px min-w-0 break-words">{x.item}</span>
                     </li>
                   ))}
                 </ul>
-                {data.ai_summary.noted_injection ? <p className="mt-3 rounded bg-warn-soft px-2 py-1.5 text-warn">{D.summaryInjection}</p> : null}
+                {data.ai_summary.noted_injection ? <Note tone="warn">{D.summaryInjection}</Note> : null}
+              </>
+            ) : data.ai_summary_state === 'pending' ? (
+              <>
+                <Empty>{D.summaryPending}</Empty>
+                <div aria-hidden className="grid animate-pulse gap-2.5">
+                  {['w-full', 'w-11/12', 'w-2/3'].map((w) => <span key={w} className={cx('h-3 rounded-full bg-accent-soft', w)} />)}
+                </div>
               </>
             ) : (
-              <Empty>{data.ai_summary_state === 'pending' ? D.summaryPending : D.summaryUnavailable}</Empty>
+              <p className="rounded-tile bg-sunken px-4 py-3.5 text-body">{D.summaryUnavailable}</p>
             )}
           </Panel>
-          <Panel title={D.audit} aside={<span className="text-xs text-muted">{D.auditHint}</span>}>
+          <Panel title={D.audit} aside={<span className="text-[13px] text-muted">{D.auditHint}</span>}>
             <AuditTrail events={data.events} />
           </Panel>
         </div>

@@ -50,3 +50,7 @@ export const money = (amount: Money): string => tOr('UI_AMOUNT', { amount: { ...
 /** "Chile · US$100,00 · Cada mes", con lo que haya. */
 export const sourceSummary = (s: V<typeof mobile.IncomeSourcePublic>): string =>
   [s.payer_country === null ? null : countryLabel(s.payer_country), s.amount_expected === null ? null : money(s.amount_expected), periodicityLabel(s.periodicity)].filter((x) => x !== null).join(' · ');
+
+/** Lo mismo sin el monto, que va aparte. */
+export const sourceMeta = (s: V<typeof mobile.IncomeSourcePublic>): string =>
+  [s.payer_country === null ? null : countryLabel(s.payer_country), periodicityLabel(s.periodicity)].filter((x) => x !== null).join(' · ');

@@ -4,7 +4,7 @@ import { api } from '@/lib/api-client';
 import { COPY } from '@/lib/copy';
 import { dateTime, period } from '@/lib/format';
 import { DocumentUrlRes, type DocumentView } from '@/lib/schemas';
-import { Badge, cx, Icon } from './ui';
+import { Badge, cx, Icon, Note, pill } from './ui';
 
 const HIDDEN = new Set(['field_confidence', 'injection_suspected', 'doc_kind']);
 
@@ -16,30 +16,32 @@ const show = (key: string, v: unknown): string => {
   return typeof v === 'string' ? v : JSON.stringify(v);
 };
 
-export function DocumentCard({ doc }: { doc: DocumentView }) {
+/** `label`: versión incrustada en la tarjeta del expediente, sobre gris y con los campos a dos columnas. */
+export function DocumentCard({ doc, label }: { doc: DocumentView; label?: string }) {
   const fields = Object.entries(doc.extraction ?? {}).filter(([k, v]) => !HIDDEN.has(k) && v !== null);
   const confidence = doc.extraction?.['field_confidence'];
   const isLow = (k: string) => typeof confidence === 'object' && confidence !== null && (confidence as Record<string, unknown>)[k] === 'low';
   return (
-    <article className="rounded-md border border-line">
-      <header className="flex flex-wrap items-center gap-2 px-3 py-2">
-        <h3 className="font-medium">{COPY.docKind[doc.kind]}</h3>
-        <Badge tone={doc.extraction_status === 'done' ? 'neutral' : 'warn'}>{COPY.extractionStatus[doc.extraction_status]}</Badge>
-        <time dateTime={doc.created_at} className="text-xs text-muted">{dateTime(doc.created_at)}</time>
-        <a href={`/api/console/documents/${doc.id}/file`} target="_blank" rel="noreferrer noopener" className="ml-auto text-sm font-medium text-accent underline underline-offset-4">
+    <article className={cx('flex min-w-0 flex-col gap-3', label ? 'rounded-tile bg-sunken px-[18px] py-4' : 'rounded-card bg-surface p-5 sm:px-[22px]')}>
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-1 basis-60 flex-wrap items-center gap-x-3 gap-y-1">
+          {label ? <p className="w-full text-[13px] text-muted">{label}</p> : null}
+          <h3 className="t-card">{COPY.docKind[doc.kind]}</h3>
+          <Badge tone={doc.extraction_status === 'done' ? 'accent' : 'warn'}>{COPY.extractionStatus[doc.extraction_status]}</Badge>
+          <time dateTime={doc.created_at} className="text-[13px] text-muted">{dateTime(doc.created_at)}</time>
+        </div>
+        <a href={`/api/console/documents/${doc.id}/file`} target="_blank" rel="noreferrer noopener" className={cx(pill, 'bg-accent-soft text-accent-strong hover:bg-accent-off')}>
           {COPY.detail.openFile}
         </a>
       </header>
-      {doc.injection_suspected ? (
-        <p className="flex items-center gap-2 bg-warn-soft px-3 py-1.5 text-sm text-warn">{Icon.warn}{COPY.detail.injection}</p>
-      ) : null}
+      {doc.injection_suspected ? <Note tone="warn">{COPY.detail.injection}</Note> : null}
       {fields.length > 0 ? (
-        <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-1 border-t border-line px-3 py-2">
+        <dl className={cx('grid gap-x-10 gap-y-2.5', label && 'xl:grid-cols-2')}>
           {fields.map(([k, v]) => (
-            <div key={k} className="contents">
+            <div key={k} className="flex justify-between gap-4">
               <dt className="text-muted">{COPY.field[k] ?? k}</dt>
-              <dd className="min-w-0 text-right break-words">
-                {isLow(k) ? <Badge tone="warn" className="mr-2">{COPY.detail.lowConfidence}</Badge> : null}
+              <dd className="min-w-0 text-right font-semibold break-words">
+                {isLow(k) ? <Badge tone="warn" small className="mr-2">{COPY.detail.lowConfidence}</Badge> : null}
                 {show(k, v)}
               </dd>
             </div>
@@ -66,17 +68,20 @@ function Preview({ doc }: { doc: DocumentView }) {
   };
   const title = COPY.docKind[doc.kind];
   return (
-    <details className="border-t border-line" onToggle={(e) => toggle(e.currentTarget.open)}>
-      <summary className="px-3 py-2 text-sm font-medium text-muted">{COPY.detail.preview}</summary>
+    <details className="group" onToggle={(e) => toggle(e.currentTarget.open)}>
+      <summary className="inline-flex min-h-6 list-none items-center gap-1.5 rounded-full font-semibold text-accent hover:text-accent-strong [&::-webkit-details-marker]:hidden">
+        {Icon.chevron}
+        {COPY.detail.preview}
+      </summary>
       {state.url ? (
         doc.mime === 'application/pdf' ? (
-          <iframe src={state.url} title={title} className="h-96 w-full border-t border-line" />
+          <iframe src={state.url} title={title} className="mt-3 h-96 w-full rounded-tile bg-sunken" />
         ) : (
           // URL firmada y temporal: next/image no aporta y la dejaría en su caché.
-          <img src={state.url} alt={title} className="max-h-96 w-full border-t border-line object-contain" />
+          <img src={state.url} alt={title} className="mt-3 max-h-96 w-full rounded-tile bg-sunken object-contain" />
         )
       ) : (
-        <p role="status" className={cx('px-3 pb-2 text-sm', state.failed ? 'text-danger' : 'text-muted')}>
+        <p role="status" className={cx('mt-2 text-[13px]', state.failed ? 'font-medium text-danger' : 'text-muted')}>
           {state.failed ? COPY.detail.fileUnavailable : state.open ? COPY.detail.fileLoading : ''}
         </p>
       )}

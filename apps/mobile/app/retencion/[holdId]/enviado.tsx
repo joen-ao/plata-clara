@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button } from '../../../components/Button';
+import { End } from '../../../components/Card';
 import { CaseClock } from '../../../components/CaseClock';
 import { ReleasedCard } from '../../../components/Holds';
 import { Screen } from '../../../components/Screen';
@@ -15,11 +16,13 @@ export default function Enviado() {
   const res = useResource(`hold:${holdId}`, ['holds'], () => api.hold(holdId));
   return (
     <Screen>
-      {res.data?.status === 'released' ? <ReleasedCard hold={res.data} /> : <Success text={t('MSG_CASE_SENT')} />}
+      {res.data?.status === 'released' ? <ReleasedCard full hold={res.data} /> : <Success look="document" text={t('MSG_CASE_SENT')} />}
       {res.loading ? <Skeleton rows={1} /> : null}
       {res.data === null && res.error ? <ErrorState id={res.error} onRetry={res.reload} /> : null}
       {res.data ? <CaseClock hold={res.data} /> : null}
-      <Button label={t('UI_GO_HOME')} onPress={() => router.dismissTo('/')} />
+      <End>
+        <Button label={t('UI_GO_HOME')} onPress={() => router.dismissTo('/')} />
+      </End>
     </Screen>
   );
 }

@@ -1,6 +1,9 @@
 import { Redirect, useRouter } from 'expo-router';
+import { StyleSheet } from 'react-native';
+import { DocArt } from '../../../components/Art';
 import { Button } from '../../../components/Button';
 import { DocumentSource } from '../../../components/DocumentSource';
+import { Night } from '../../../components/Night';
 import { Screen } from '../../../components/Screen';
 import { Txt } from '../../../components/Txt';
 import { api } from '../../../lib/api';
@@ -19,6 +22,7 @@ export default function Documento() {
     <Screen title={t('UI_DOC_TITLE')} back>
       <Txt color="soft">{typeHint(type)}</Txt>
       <DocumentSource
+        intro={<Night art={<DocArt />} style={styles.art} />}
         extra={isDemo && type === 'client' ? { label: t('UI_DEMO_CONTRACT'), load: pickDemoContract } : null}
         process={async (file, onStage) => {
           const documentId = await upload(file, KIND_BY_INCOME[type]);
@@ -39,3 +43,4 @@ export default function Documento() {
     </Screen>
   );
 }
+const styles = StyleSheet.create({ art: { height: 220 } });

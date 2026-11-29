@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Dialog } from '@/components/dialog';
-import { Button, Panel } from '@/components/ui';
+import { Button, cx, Panel } from '@/components/ui';
 import { usePoll } from '@/components/use-poll';
 import { api } from '@/lib/api-client';
 import { COPY } from '@/lib/copy';
@@ -32,19 +32,21 @@ export function PendingContacts({ initial }: { initial: ContactRow[] }) {
   };
   if (data.length === 0) return null;
   return (
-    <div className="mt-4">
-      <Panel title={F.pendingContacts} aside={<span className="text-xs text-muted">{F.pendingContactsHint}</span>}>
-        <ul className="divide-y divide-line">
+    <div>
+      <Panel title={F.pendingContacts}>
+        <p className="-mt-2 text-[13px] leading-[18px] text-muted">{F.pendingContactsHint}</p>
+        <ul className="grid gap-4">
           {data.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
-              <span className="min-w-0 break-words font-medium">{c.name}</span>
-              <span className="text-sm text-muted">
-                {[c.user_alias, c.country, F.contactOrigin[c.origin], c.source_payer ? `${F.contactSource}: ${c.source_payer}` : F.contactNoSource, dateTime(c.created_at)]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </span>
+            <li key={c.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="min-w-0 flex-1 basis-44">
+                <p className="font-bold break-words">{c.name}</p>
+                <p className="text-[13px] leading-[18px] text-muted">
+                  {[c.user_alias, c.country, F.contactOrigin[c.origin], c.source_payer ? `${F.contactSource}: ${c.source_payer}` : F.contactNoSource, dateTime(c.created_at)]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              </div>
               <Button
-                className="ml-auto"
                 aria-label={`${F.acceptContact}: ${c.name}`}
                 onClick={() => {
                   setError(false);
@@ -56,14 +58,14 @@ export function PendingContacts({ initial }: { initial: ContactRow[] }) {
             </li>
           ))}
         </ul>
-        {stale ? <p role="status" className="pt-2 text-xs text-warn">{COPY.inbox.stale}</p> : null}
+        {stale ? <p role="status" className="text-[13px] font-medium text-warn">{COPY.inbox.stale}</p> : null}
       </Panel>
       {confirm ? (
         <Dialog title={F.acceptContact} onClose={() => setConfirm(null)}>
-          <p className="font-medium">{confirm.name}</p>
-          <p className="text-muted">{F.confirmContact}</p>
-          <p role="alert" className="mt-2 min-h-5 text-sm text-danger">{error ? F.failed : ''}</p>
-          <div className="mt-2 flex gap-2">
+          <p className="-mb-2 text-base font-semibold break-words">{confirm.name}</p>
+          <p className="text-base leading-6 text-body">{F.confirmContact}</p>
+          <p role="alert" className={cx('rounded-tile font-medium text-danger', error && 'bg-danger-soft px-4 py-3')}>{error ? F.failed : ''}</p>
+          <div className="flex flex-wrap gap-2.5">
             <Button variant="primary" disabled={busy} onClick={() => void accept(confirm)}>{F.acceptContact}</Button>
             <Button onClick={() => setConfirm(null)}>{COPY.decision.cancel}</Button>
           </div>

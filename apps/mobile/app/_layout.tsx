@@ -6,6 +6,7 @@ import { DemoBanner } from '../components/DemoBanner';
 import { Screen } from '../components/Screen';
 import { ErrorState, Skeleton } from '../components/States';
 import { isDemo } from '../lib/env';
+import { useFontsReady } from '../lib/fonts';
 import { LiveProvider } from '../lib/live';
 import { SessionProvider, useSession } from '../lib/session';
 import { theme } from '../lib/theme';
@@ -55,7 +56,10 @@ function Navigator() {
   );
 }
 
+/** Mientras carga la letra se ve la misma noche del arranque. */
 export default function RootLayout() {
+  const ready = useFontsReady();
+  if (!ready) return <View style={{ flex: 1, backgroundColor: theme.color.night }} />;
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />

@@ -1,11 +1,10 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/Button';
-import { Card } from '../../../components/Card';
+import { End } from '../../../components/Card';
 import { Flags, Tips } from '../../../components/Flags';
 import { Screen } from '../../../components/Screen';
-import { Working } from '../../../components/States';
-import { Txt } from '../../../components/Txt';
+import { Deflect, Working } from '../../../components/States';
 import { Verdict } from '../../../components/Verdict';
 import { api } from '../../../lib/api';
 import { drafts } from '../../../lib/drafts';
@@ -34,24 +33,25 @@ export default function Resultado() {
   if (draft === null) return <Redirect href="/avisos/verificar" />;
   const { text, result } = draft;
   const noticeId = result.notification_id;
+  const seeNotice = result.verdict === 'genuine' && noticeId !== undefined ? () => router.push(`/avisos/${noticeId}`) : null;
   return (
-    <Screen title={t('UI_VERIFY_TITLE')} back>
+    <Screen title={t('UI_VERIFY_TITLE')} titleLook="inline" back gap={14}>
       <Verdict verdict={result.verdict} message={result.message} />
       {result.deflect_id === undefined ? null : (
-        <Card>
-          <Txt>{t(result.deflect_id)}</Txt>
-        </Card>
+        <Deflect id={result.deflect_id} />
       )}
-      {result.verdict === 'genuine' && noticeId !== undefined ? <Button label={t('UI_VERIFY_SEE_NOTICE')} onPress={() => router.push(`/avisos/${noticeId}`)} /> : null}
       {result.verdict === 'genuine' ? null : result.explain_token === undefined ? <Tips ids={FIXED_TIPS} /> : <Explanation text={text} token={result.explain_token} />}
-      <Button
-        label={t('UI_VERIFY_AGAIN')}
-        tone="ghost"
-        onPress={() => {
-          drafts.verify = null;
-          router.dismissTo('/avisos/verificar');
-        }}
-      />
+      <End>
+        {seeNotice ? <Button label={t('UI_VERIFY_SEE_NOTICE')} onPress={seeNotice} /> : null}
+        <Button
+          label={t('UI_VERIFY_AGAIN')}
+          tone={seeNotice ? 'ghost' : 'secondary'}
+          onPress={() => {
+            drafts.verify = null;
+            router.dismissTo('/avisos/verificar');
+          }}
+        />
+      </End>
     </Screen>
   );
 }

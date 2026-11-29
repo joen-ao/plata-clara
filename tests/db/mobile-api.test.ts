@@ -762,6 +762,8 @@ describe('F5 · usar la plata', () => {
   const confirm = (preview_id: unknown, t = A) => post(t, 'remittances/confirm', { preview_id, user_confirmed: true, device_auth: 'pin' });
 
   it('envío: cotizar no mueve plata; confirmar una vez; sin TRM real no se muestra', async () => {
+    // El reset conserva una TRM pública ya guardada: aquí se parte del valor de relleno.
+    await admin`update public.fx_cache set value = 4000, as_of = '2000-01-01', source = 'placeholder'`;
     const p = await preview(50);
     expect(p).toMatchObject({
       status: 200,

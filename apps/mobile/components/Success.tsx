@@ -1,27 +1,29 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { theme } from '../lib/theme';
-import { Icon } from './Icon';
+import { CheckArt, CountriesArt, SentDocArt } from './Art';
+import { Night } from './Night';
 import { Txt } from './Txt';
 
-export function Success({ text, children }: { text: string; children?: ReactNode }) {
+const LOOK = {
+  check: { art: <CheckArt top={24} />, min: 470, top: 260, center: true, size: 30 },
+  document: { art: <SentDocArt />, min: 410, top: 252, center: false, size: 30 },
+  countries: { art: <CountriesArt />, min: 470, top: 310, center: false, size: 38 },
+} as const;
+
+export function Success({ text, look = 'check', children }: { text: string; look?: keyof typeof LOOK; children?: ReactNode }) {
+  const { art, min, top, center, size } = LOOK[look];
   return (
-    <View style={styles.box}>
-      <View style={styles.outer}>
-        <View style={styles.seal}>
-          <Icon name="check" size={40} color={theme.color.onBrand} />
-        </View>
-      </View>
-      <Txt variant="title" center accessibilityLiveRegion="polite">
+    <Night shape="tall" art={art} style={[styles.box, { minHeight: min, paddingTop: top }, center ? styles.center : null]}>
+      <Txt variant="title" center={center} color="onNight" accessibilityLiveRegion="polite" style={size === 30 ? null : { fontSize: size, lineHeight: size + 3, letterSpacing: -0.045 * size }}>
         {text}
       </Txt>
-      <View style={styles.extra}>{children}</View>
-    </View>
+      {children === undefined ? null : <View style={styles.extra}>{children}</View>}
+    </Night>
   );
 }
 const styles = StyleSheet.create({
-  box: { alignItems: 'center', gap: 20, paddingVertical: 48 },
-  outer: { width: 124, height: 124, borderRadius: 62, backgroundColor: theme.color.mint, alignItems: 'center', justifyContent: 'center' },
+  box: { justifyContent: 'flex-end', gap: 16, paddingBottom: 30, paddingHorizontal: theme.space.lg },
+  center: { alignItems: 'center' },
   extra: { alignItems: 'center' },
-  seal: { width: 88, height: 88, borderRadius: 44, backgroundColor: theme.color.brand, alignItems: 'center', justifyContent: 'center' },
 });

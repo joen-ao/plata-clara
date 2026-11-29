@@ -8,11 +8,19 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "test.plataclara.demo"
+      "bundleIdentifier": "test.plataclara.demo",
+      "infoPlist": {
+        "UIViewControllerBasedStatusBarAppearance": false,
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": [
+          "es"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0A3F33",
+        "backgroundColor": "#05001F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -26,7 +34,14 @@
       "output": "single"
     },
     "plugins": [
-      ["expo-router", { "sitemap": false }],
+      "./plugins/without-remote-push.js",
+      "./plugins/with-night-splash.js",
+      [
+        "expo-router",
+        {
+          "sitemap": false
+        }
+      ],
       "expo-secure-store",
       "expo-sharing",
       "expo-notifications",
@@ -43,7 +58,8 @@
           "photosPermission": "Plata Clara usa tus fotos para leer tus documentos.",
           "cameraPermission": "Plata Clara usa la cámara para leer tus documentos."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "plataclara"
   }

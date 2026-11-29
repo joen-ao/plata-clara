@@ -8,45 +8,60 @@ interface Props {
   icon: IconName;
   title: string;
   subtitle?: string;
+  /** A la derecha; si no cabe, baja a su propio renglón. */
   end?: ReactNode;
   onPress?: () => void;
-  big?: boolean;
+  /** Título corto: deja más sitio a lo de la derecha. */
+  short?: boolean;
+  look?: 'plain' | 'card' | 'small' | 'square';
 }
 
-export function Row({ icon, title, subtitle, end, onPress, big = false }: Props) {
+export function Row({ icon, title, subtitle, end, onPress, short = false, look = 'plain' }: Props) {
+  const small = look === 'small';
   const content = (
     <>
-      <View style={[styles.bubble, big ? styles.bubbleBig : null]}>
-        <Icon name={icon} size={big ? 26 : 20} color={theme.color.brand} />
+      <View style={[styles.main, short ? styles.shortMain : null]}>
+        <View style={[styles.bubble, small ? styles.bubbleSmall : null, look === 'square' ? styles.square : null]}>
+          <Icon name={icon} size={small ? 20 : 22} color={theme.color.violet} />
+        </View>
+        <View style={styles.text}>
+          {look === 'square' ? (
+            <Txt weight={500}>{title}</Txt>
+          ) : (
+            <Txt variant={small ? 'strong' : 'row'}>{title}</Txt>
+          )}
+          {subtitle === undefined ? null : (
+            <Txt variant={look === 'card' ? 'body' : 'small'} color={look === 'card' ? 'soft' : 'faint'}>
+              {subtitle}
+            </Txt>
+          )}
+        </View>
       </View>
-      <View style={styles.text}>
-        <Txt variant="strong">{title}</Txt>
-        {subtitle === undefined ? null : (
-          <Txt variant="small" color="soft">
-            {subtitle}
-          </Txt>
-        )}
-      </View>
-      {end ?? (onPress ? <Icon name="next" size={18} color={theme.color.soft} /> : null)}
+      {end === undefined ? null : <View style={styles.end}>{end}</View>}
     </>
   );
-  if (!onPress) return <View style={[styles.row, big ? styles.big : null]}>{content}</View>;
+  const box = [styles.row, look === 'card' ? styles.card : null];
+  if (!onPress) return <View style={box}>{content}</View>;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={subtitle === undefined ? title : `${title}. ${subtitle}`}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, big ? styles.big : null, pressed ? styles.pressed : null]}
+      style={({ pressed }) => [...box, pressed ? styles.pressed : null]}
     >
       {content}
     </Pressable>
   );
 }
 const styles = StyleSheet.create({
-  row: { minHeight: theme.touch, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  big: { backgroundColor: theme.color.card, borderRadius: theme.radius, padding: 18, boxShadow: theme.shadow },
-  bubble: { width: 44, height: 44, borderRadius: 22, backgroundColor: theme.color.mint, alignItems: 'center', justifyContent: 'center' },
-  bubbleBig: { width: 52, height: 52, borderRadius: 18 },
-  text: { flex: 1, gap: 2 },
-  pressed: { opacity: 0.75 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 14, rowGap: 4 },
+  main: { flexDirection: 'row', alignItems: 'center', gap: 14, flexGrow: 1, flexShrink: 1, flexBasis: 164 },
+  shortMain: { flexBasis: 134 },
+  card: { minHeight: theme.touch, backgroundColor: theme.color.card, borderRadius: theme.radius, padding: 20 },
+  bubble: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme.color.lilac, alignItems: 'center', justifyContent: 'center' },
+  bubbleSmall: { width: 44, height: 44, borderRadius: 22 },
+  square: { width: 44, height: 44, borderRadius: 14 },
+  text: { flex: 1, gap: 1 },
+  end: { marginLeft: 'auto' },
+  pressed: { opacity: 0.8 },
 });

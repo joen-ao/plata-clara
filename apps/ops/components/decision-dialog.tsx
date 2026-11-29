@@ -6,7 +6,7 @@ import { COPY, describeDoc } from '@/lib/copy';
 import { money } from '@/lib/format';
 import { ApprovalCodeRes, DecisionRes } from '@/lib/schemas';
 import { Dialog } from './dialog';
-import { Button } from './ui';
+import { Button, cx } from './ui';
 
 const D = COPY.decision;
 const MAX_ATTEMPTS = 5;
@@ -117,86 +117,86 @@ export function DecisionDialog(p: {
 
   const message = blocked ? `${D.blocked} ${blockedFor} s.` : expired ? D.expired : error;
 
-  return (
-    <Dialog title={D.title[p.action]} onClose={p.onClose} wide>
-      <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_230px]">
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (ready) void submit();
-          }}
-        >
-          <p className="text-muted">
-            <span className="tnum font-medium text-ink">{money(p.amount)}</span> · {p.userAlias}. {D.body[p.action]}
-          </p>
-          {p.action === 'more_info' ? (
-            <fieldset className="grid gap-1.5">
-              <legend className="mb-1 text-sm font-medium">{D.whichDoc}</legend>
-              {p.docOptions.map((o, i) => (
-                <label key={o.doc_id} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 has-checked:border-accent has-checked:bg-accent-soft">
-                  <input type="radio" name={`${ids}-doc`} checked={i === docIndex} onChange={() => setDocIndex(i)} className="accent-accent" />
-                  {describeDoc(o)}
-                </label>
-              ))}
-            </fieldset>
-          ) : null}
-          <div>
-            <label htmlFor={`${ids}-code`} className="text-sm font-medium">{D.code}</label>
-            <input
-              id={`${ids}-code`}
-              value={code}
-              onChange={(e) => typeCode(e.target.value)}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              aria-describedby={`${ids}-hint ${ids}-msg`}
-              aria-invalid={message !== null}
-              autoFocus
-              className="tnum mt-1.5 h-12 w-full rounded-md border border-line-strong bg-surface px-3 font-mono text-2xl tracking-[0.4em]"
-            />
-            <p id={`${ids}-hint`} className="mt-1 text-xs text-muted">{D.codeHint}</p>
-            <p id={`${ids}-msg`} role="alert" className="mt-1 min-h-5 text-sm font-medium text-danger">{message ?? ''}</p>
-          </div>
-          <div className="mt-auto flex flex-wrap gap-2">
-            <Button type="submit" variant={p.action === 'rejected' ? 'dangerSolid' : 'primary'} disabled={!ready}>
-              {busy ? D.validating : D.confirm[p.action]}
-            </Button>
-            <Button onClick={p.onClose}>{D.cancel}</Button>
-          </div>
-        </form>
-
-        <aside aria-label={COPY.device.title} className="flex flex-col rounded-2xl border border-line-strong/60 bg-sunken p-4">
-          <p className="text-xs font-medium">{COPY.device.title}</p>
-          <div className="my-4 grid min-h-20 flex-1 place-content-center justify-items-center gap-1 text-center">
-            {issuing ? (
-              <p className="text-muted">{D.issuing}</p>
-            ) : issued && !expired ? (
-              issued.code ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => typeCode(issued.code ?? '')}
-                    aria-label={COPY.device.fill}
-                    title={COPY.device.fill}
-                    data-testid="device-code"
-                    className="tnum rounded-md border border-line bg-surface px-3 py-2 font-mono text-2xl font-semibold tracking-[0.18em] hover:border-accent"
-                  >
-                    {issued.code}
-                  </button>
-                  <p className="text-xs text-muted">{COPY.device.fill}</p>
-                </>
-              ) : (
-                <p className="text-muted">{COPY.device.noChannel}</p>
-              )
-            ) : (
-              <p className="text-muted">{COPY.device.empty}</p>
-            )}
-            {issued && !expired && !issuing ? <p className="tnum mt-1 text-xs text-muted">{D.expiresIn} {left} s</p> : null}
-          </div>
-          <Button onClick={() => void issue()} disabled={issuing || blocked || busy} className="w-full">{D.newCode}</Button>
-          <p className="mt-3 text-xs text-muted">{COPY.device.hint}</p>
-        </aside>
+  const device = (
+    <aside aria-label={COPY.device.title} className="night flex flex-col items-center rounded-card px-5 py-7 text-center">
+      <p className="text-night-soft">{COPY.device.title}</p>
+      <div className="grid min-h-40 flex-1 place-content-center justify-items-center gap-3 py-4">
+        {issuing ? (
+          <p className="text-night-soft">{D.issuing}</p>
+        ) : issued && !expired ? (
+          issued.code ? (
+            <>
+              <button
+                type="button"
+                onClick={() => typeCode(issued.code ?? '')}
+                aria-label={COPY.device.fill}
+                title={COPY.device.fill}
+                data-testid="device-code"
+                className="tnum rounded-card border-2 border-mint px-5 py-5 text-[40px] leading-[44px] font-bold tracking-[0.06em] text-mint transition-colors hover:bg-mint/15"
+              >
+                {issued.code}
+              </button>
+              <p className="font-semibold">{COPY.device.fill}</p>
+            </>
+          ) : (
+            <p className="text-night-soft">{COPY.device.noChannel}</p>
+          )
+        ) : (
+          <p className="text-lg font-semibold">{COPY.device.empty}</p>
+        )}
+        {issued && !expired && !issuing ? <p className="tnum text-night-soft">{D.expiresIn} {left} s</p> : null}
       </div>
+      <Button variant="white" onClick={() => void issue()} disabled={issuing || blocked || busy}>{D.newCode}</Button>
+      <p className="mt-4 text-[13px] leading-[18px] text-night-soft">{COPY.device.hint}</p>
+    </aside>
+  );
+
+  return (
+    <Dialog title={D.title[p.action]} onClose={p.onClose} aside={device}>
+      <form
+        className="flex flex-1 flex-col gap-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ready) void submit();
+        }}
+      >
+        <p className="text-base leading-6">
+          <span className="tnum font-bold">{money(p.amount)}</span> · {p.userAlias}. {D.body[p.action]}
+        </p>
+        {p.action === 'more_info' ? (
+          <fieldset className="grid gap-2">
+            <legend className="mb-2 font-semibold">{D.whichDoc}</legend>
+            {p.docOptions.map((o, i) => (
+              <label key={o.doc_id} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-tile border-[1.5px] border-line px-4 py-2.5 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+                <input type="radio" name={`${ids}-doc`} checked={i === docIndex} onChange={() => setDocIndex(i)} className="size-[18px] shrink-0 accent-accent outline-none" />
+                {describeDoc(o)}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
+        <div>
+          <label htmlFor={`${ids}-code`} className="font-semibold">{D.code}</label>
+          <input
+            id={`${ids}-code`}
+            value={code}
+            onChange={(e) => typeCode(e.target.value)}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            aria-describedby={`${ids}-hint ${ids}-msg`}
+            aria-invalid={message !== null}
+            autoFocus
+            className="field tnum mt-2 h-[72px] w-full text-[34px] font-bold tracking-[0.18em]"
+          />
+          <p id={`${ids}-hint`} className="mt-2 text-[13px] text-muted">{D.codeHint}</p>
+          <p id={`${ids}-msg`} role="alert" className={cx('mt-2 min-h-11 rounded-tile px-4 py-3 font-medium text-danger', message !== null && 'bg-danger-soft')}>{message ?? ''}</p>
+        </div>
+        <div className="mt-auto flex flex-wrap gap-2.5">
+          <Button type="submit" variant={p.action === 'rejected' ? 'dangerSolid' : 'primary'} disabled={!ready} className="h-14 flex-1 text-base!">
+            {busy ? D.validating : D.confirm[p.action]}
+          </Button>
+          <Button onClick={p.onClose} className="h-14 text-base!">{D.cancel}</Button>
+        </div>
+      </form>
     </Dialog>
   );
 }

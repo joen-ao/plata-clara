@@ -1,83 +1,100 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { FolderArt } from '../../../components/Art';
 import { Badge } from '../../../components/Badge';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
-import type { IconName } from '../../../components/Icon';
-import { Row } from '../../../components/Row';
+import { SourceRow } from '../../../components/Declaration';
+import { Night } from '../../../components/Night';
 import { Screen } from '../../../components/Screen';
 import { ErrorState, Skeleton } from '../../../components/States';
 import { Txt } from '../../../components/Txt';
 import { api } from '../../../lib/api';
 import { correctionDraft } from '../../../lib/declaration';
 import { drafts } from '../../../lib/drafts';
-import { contactStatus, countryLabel, sourceStatus, sourceSummary } from '../../../lib/labels';
+import { contactStatus, countryLabel, sourceStatus } from '../../../lib/labels';
 import { useResource } from '../../../lib/resource';
 import { t } from '../../../lib/t';
+import { theme } from '../../../lib/theme';
 
-const ICON: Record<'client' | 'family' | 'sale' | 'salary', IconName> = { client: 'doc', family: 'person', sale: 'bag', salary: 'briefcase' };
-const TONE = { pending_review: 'neutral', accepted: 'mint', needs_info: 'warn' } as const;
+const ICON = { client: 'doc', family: 'person', sale: 'bag', salary: 'briefcase' } as const;
+const TONE = { pending_review: 'lilac', accepted: 'violet', needs_info: 'warn' } as const;
 
 export default function Expediente() {
   const router = useRouter();
   const res = useResource('sources', ['sources'], api.incomeSources);
-  const add = <Button label={t('UI_FILE_ADD')} icon="plus" onPress={() => router.push('/expediente/nuevo')} />;
-  const empty = res.data !== null && res.data.sources.length === 0 && res.data.contacts.length === 0;
+  const sources = res.data?.sources ?? [];
+  const contacts = res.data?.contacts ?? [];
+  const empty = res.data !== null && sources.length === 0 && contacts.length === 0;
+  const add = (tone: 'primary' | 'secondary' | 'light') => <Button label={t('UI_FILE_ADD')} tone={tone} onPress={() => router.push('/expediente/nuevo')} />;
 
   return (
-    <Screen title={t('UI_FILE_TITLE')} onRefresh={res.refresh} refreshing={res.refreshing}>
+    <Screen tab title={t('UI_FILE_TITLE')} titleLook="page" onRefresh={res.refresh} refreshing={res.refreshing}>
       {res.loading ? <Skeleton /> : null}
       {res.data === null && res.error ? <ErrorState id={res.error} onRetry={res.reload} /> : null}
       {empty ? (
-        <Card style={styles.empty}>
-          <Txt variant="heading" accessibilityRole="text" center>
+        <Night shape="tall" art={<FolderArt />} style={styles.empty}>
+          <Txt variant="lead" color="onNight">
             {t('MSG_FILE_EMPTY')}
           </Txt>
-        </Card>
+          {add('light')}
+        </Night>
       ) : null}
-      {res.data ? add : null}
-      {res.data && res.data.sources.length > 0 ? (
+      {sources.length > 0 ? (
         <>
-          <Txt variant="heading">{t('UI_FILE_SOURCES')}</Txt>
-          {res.data.sources.map((s) => (
+          <Txt color="soft" accessibilityRole="header" style={styles.sub}>
+            {t('UI_FILE_SOURCES')}
+          </Txt>
+          {sources.map((s) => (
             <Card key={s.id}>
-              <Row
-                icon={ICON[s.type]}
-                title={s.payer_name}
-                subtitle={sourceSummary(s)}
-              />
-              <Badge label={sourceStatus(s.status)} tone={TONE[s.status]} />
-              {s.status === 'needs_info' ? (
-                <Button
-                  label={t('UI_SOURCE_FIX')}
-                  tone="mango"
-                  onPress={() => {
-                    drafts.income = correctionDraft(s);
-                    router.push('/expediente/revisar');
-                  }}
-                />
-              ) : null}
+              <SourceRow source={s} icon={ICON[s.type]} />
+              <View style={styles.state}>
+                <View>
+                  <Badge label={sourceStatus(s.status)} tone={TONE[s.status]} />
+                </View>
+                {s.status === 'needs_info' ? (
+                  <Button
+                    small
+                    label={t('UI_SOURCE_FIX')}
+                    onPress={() => {
+                      drafts.income = correctionDraft(s);
+                      router.push('/expediente/revisar');
+                    }}
+                  />
+                ) : null}
+              </View>
             </Card>
           ))}
         </>
       ) : null}
-      {res.data && res.data.contacts.length > 0 ? (
+      {res.data && !empty ? add(sources.some((s) => s.status === 'needs_info') ? 'secondary' : 'primary') : null}
+      {contacts.length > 0 ? (
         <>
-          <Txt variant="heading">{t('UI_FILE_CONTACTS')}</Txt>
-          <Card>
-            {res.data.contacts.map((c) => (
-              <Row
-                key={c.id}
-                icon="person"
-                title={c.name}
-                {...(c.country === null ? {} : { subtitle: countryLabel(c.country) })}
-                end={<Badge label={contactStatus(c.status)} tone={c.status === 'active' ? 'mint' : 'neutral'} />}
-              />
+          <Txt variant="heading" style={styles.section}>
+            {t('UI_FILE_CONTACTS')}
+          </Txt>
+          <View style={styles.chips}>
+            {contacts.map((c) => (
+              <View key={c.id} accessible accessibilityLabel={[c.name, c.country === null ? null : countryLabel(c.country), contactStatus(c.status)].filter((x) => x !== null).join('. ')} style={styles.chip}>
+                <Txt weight={500}>{c.name}</Txt>
+                {c.status === 'active' ? null : (
+                  <Txt variant="small" color="faint">
+                    {contactStatus(c.status)}
+                  </Txt>
+                )}
+              </View>
             ))}
-          </Card>
+          </View>
         </>
       ) : null}
     </Screen>
   );
 }
-const styles = StyleSheet.create({ empty: { paddingVertical: 40 } });
+const styles = StyleSheet.create({
+  empty: { minHeight: 480, paddingTop: 244, paddingBottom: 28, paddingHorizontal: 24, gap: 22, justifyContent: 'flex-end' },
+  sub: { marginTop: -6 },
+  state: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  section: { marginTop: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: { maxWidth: '100%', backgroundColor: theme.color.card, borderRadius: theme.radius, paddingVertical: 12, paddingHorizontal: 18 },
+});

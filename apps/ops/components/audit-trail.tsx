@@ -1,7 +1,7 @@
 import { COPY } from '@/lib/copy';
 import { dateTime } from '@/lib/format';
 import type { CaseEvent } from '@/lib/schemas';
-import { Empty } from './ui';
+import { cx, Empty } from './ui';
 
 const D = COPY.detail;
 
@@ -24,17 +24,18 @@ function detail(e: CaseEvent): string {
 export function AuditTrail({ events }: { events: CaseEvent[] }) {
   if (events.length === 0) return <Empty>{D.noEvents}</Empty>;
   return (
-    <ol className="grid gap-2.5">
+    <ol className="grid gap-2">
       {events.map((e) => {
         const extra = detail(e);
         return (
           <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
-            <p className="min-w-0">
-              <span className={e.actor_type === 'ai' ? 'font-medium text-ai' : 'font-medium'}>{COPY.actor[e.actor_type]}</span>{' '}
+            <p className="min-w-0 break-words">
+              <span className={cx('font-semibold', e.actor_type === 'ai' && 'text-accent')}>{COPY.actor[e.actor_type]}</span>{' '}
               <span className="text-muted">· {COPY.event[e.event_type] ?? COPY.eventOther}</span>
+              {extra && !e.model ? <> <span className="inline-block text-[13px] text-muted">· {extra}</span></> : null}
             </p>
-            <time dateTime={e.created_at} className="tnum text-xs leading-5 whitespace-nowrap text-muted">{dateTime(e.created_at)}</time>
-            {extra ? <p className="tnum col-span-2 text-xs break-words text-muted">{extra}</p> : null}
+            <time dateTime={e.created_at} className="tnum text-[13px] whitespace-nowrap text-muted">{dateTime(e.created_at)}</time>
+            {extra && e.model ? <p className="col-span-2 text-[13px] leading-[18px] break-words text-muted">{extra}</p> : null}
           </li>
         );
       })}

@@ -1,9 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Card } from '../../../components/Card';
 import { DocumentSource } from '../../../components/DocumentSource';
+import { Row } from '../../../components/Row';
 import { Screen } from '../../../components/Screen';
 import { ErrorState, Skeleton } from '../../../components/States';
-import { Txt } from '../../../components/Txt';
 import { api } from '../../../lib/api';
 import { KIND_BY_DOC, upload } from '../../../lib/documents';
 import { docsToSend } from '../../../lib/declaration';
@@ -28,9 +27,7 @@ export default function Subir() {
       {hold === null && res.error ? <ErrorState id={res.error} onRetry={res.reload} /> : null}
       {hold && doc ? (
         <>
-          <Card>
-            <Txt variant="strong">{docLabel(doc)}</Txt>
-          </Card>
+          <Row look="card" icon="doc" title={docLabel(doc)} />
           <DocumentSource
             process={async (file, onStage) => {
               const documentId = await upload(file, KIND_BY_DOC[doc.doc_id]);

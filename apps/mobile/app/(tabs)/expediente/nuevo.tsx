@@ -20,7 +20,7 @@ export default function Nuevo() {
       {TYPES.map(({ type, icon }) => (
         <Row
           key={type}
-          big
+          look="card"
           icon={icon}
           title={typeLabel(type)}
           subtitle={typeHint(type)}

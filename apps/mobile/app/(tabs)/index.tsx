@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { BalancePanel } from '../../components/Balance';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { HoldCard, ReleasedCard } from '../../components/Holds';
@@ -14,18 +15,19 @@ import { homeHolds } from '../../lib/clock';
 import { openIfDemo } from '../../lib/demo-gate';
 import { isDemo } from '../../lib/env';
 import { useNow } from '../../lib/hooks';
-import { money } from '../../lib/labels';
 import { payersToAsk } from '../../lib/payers';
 import { useResource } from '../../lib/resource';
+import { useRoom } from '../../lib/room';
 import { useSession } from '../../lib/session';
 import { t, tOr } from '../../lib/t';
-import { theme } from '../../lib/theme';
 import { useAnswered } from '../../lib/use-answered';
 
 export default function Inicio() {
   const router = useRouter();
   const { firstName, userId } = useSession();
   const answered = useAnswered(userId);
+  const { room } = useRoom();
+  const hello = Math.min(30, Math.round((30 * room) / 350));
   const now = useNow(60_000);
   const holds = useResource('holds', ['holds'], api.holds);
   const summary = useResource('money', ['money'], api.moneySummary);
@@ -34,22 +36,25 @@ export default function Inicio() {
   const reloadAll = () => all.forEach((r) => r.reload());
   const home = homeHolds(holds.data?.holds ?? [], now);
   const unknown = payersToAsk(movements.data?.movements ?? [], answered);
-  const main = summary.data?.balances[0];
-  const rest = summary.data?.balances.slice(1) ?? [];
 
   return (
     <Screen
-      header={<Logo onLongPress={openIfDemo(isDemo, () => router.push('/demo'))} />}
+      tab
+      gap={14}
+      header={
+        <View style={styles.top}>
+          {firstName === null ? <View /> : <Txt variant="title" style={[styles.hello, { fontSize: hello, letterSpacing: -0.045 * hello }]}>{tOr('UI_GREETING', { name: firstName }, t('UI_APP_NAME'))}</Txt>}
+          <Logo onLongPress={openIfDemo(isDemo, () => router.push('/demo'))} />
+        </View>
+      }
       onRefresh={() => all.forEach((r) => r.refresh())}
       refreshing={all.some((r) => r.refreshing)}
     >
-      {firstName === null ? null : (
-        <Txt variant="title" style={styles.hello}>
-          {tOr('UI_GREETING', { name: firstName }, t('UI_APP_NAME'))}
-        </Txt>
-      )}
-
       {holds.data === null && holds.error ? <ErrorState id={holds.error} onRetry={reloadAll} /> : null}
+      {summary.loading ? <Skeleton rows={2} /> : null}
+      {summary.data === null && summary.error && !holds.error ? <ErrorState id={summary.error} onRetry={summary.reload} /> : null}
+      {summary.data ? <BalancePanel balances={summary.data.balances} /> : null}
+
       {home.active.map((h) => (
         <HoldCard key={h.id} hold={h} />
       ))}
@@ -59,30 +64,12 @@ export default function Inicio() {
 
       {unknown.map((m) => (
         <Card key={m.id} tone="warn">
-          <Txt variant="strong">{tOr('MSG_PAYER_UNEXPECTED', { payer_name: m.counterparty_name }, t('UI_PAYER_UNEXPECTED'))}</Txt>
-          <Button label={t('UI_PAYER_REVIEW')} tone="mango" onPress={() => router.push(`/avisos/pagador/${m.id}`)} />
+          <Txt variant="row" color="warn">
+            {tOr('MSG_PAYER_UNEXPECTED', { payer_name: m.counterparty_name }, t('UI_PAYER_UNEXPECTED'))}
+          </Txt>
+          <Button small label={t('UI_PAYER_REVIEW')} onPress={() => router.push(`/avisos/pagador/${m.id}`)} />
         </Card>
       ))}
-
-      {summary.loading ? <Skeleton rows={2} /> : null}
-      {summary.data === null && summary.error && !holds.error ? <ErrorState id={summary.error} onRetry={summary.reload} /> : null}
-      {main ? (
-        <Card tone="deep" style={styles.balance}>
-          <View style={styles.sun} />
-          <Txt variant="label" color="onDeepSoft">
-            {t('UI_BALANCE_AVAILABLE')}
-          </Txt>
-          <Txt variant="hero" color="onBrand">
-            {money(main.available)}
-          </Txt>
-          {main.held.value > 0 ? <Txt color="onDeepSoft">{t('UI_BALANCE_HELD', { amount: main.held })}</Txt> : null}
-          {rest.map((b) => (
-            <Txt key={b.currency} variant="strong" color="onBrand">
-              {money(b.available)}
-            </Txt>
-          ))}
-        </Card>
-      ) : null}
       {summary.data ? <SaveSuggestionCard suggestion={summary.data.pending_suggestion} /> : null}
 
       <Txt variant="heading" style={styles.section}>
@@ -91,7 +78,7 @@ export default function Inicio() {
       {movements.loading ? <Skeleton rows={1} /> : null}
       {movements.data === null && movements.error && !holds.error && !summary.error ? <ErrorState id={movements.error} onRetry={movements.reload} /> : null}
       {movements.data ? (
-        <Card>
+        <Card style={styles.list}>
           {movements.data.movements.length === 0 ? <Txt color="soft">{t('UI_MOVEMENTS_EMPTY')}</Txt> : null}
           {movements.data.movements.slice(0, 6).map((m) => (
             <MovementRow key={m.id} movement={m} />
@@ -102,8 +89,8 @@ export default function Inicio() {
   );
 }
 const styles = StyleSheet.create({
-  hello: { marginTop: -4 },
-  balance: { gap: 4, paddingVertical: 26 },
-  sun: { position: 'absolute', width: 150, height: 150, borderRadius: 75, right: -46, top: -56, backgroundColor: theme.color.mango },
-  section: { marginTop: 8 },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingTop: 2 },
+  hello: { flexShrink: 1 },
+  section: { marginTop: 4 },
+  list: { gap: 16, paddingVertical: 16 },
 });

@@ -2,6 +2,7 @@ import { renderReceived } from '@plata-clara/core';
 import { Redirect, useRouter } from 'expo-router';
 import { Badge } from '../../../components/Badge';
 import { Button } from '../../../components/Button';
+import { End } from '../../../components/Card';
 import { Success } from '../../../components/Success';
 import { Screen } from '../../../components/Screen';
 import { drafts } from '../../../lib/drafts';
@@ -15,11 +16,13 @@ export default function Listo() {
   return (
     <Screen>
       <Success text={renderReceived(saved.res.message)}>
-        <Badge label={t('MSG_FILE_UNDER_REVIEW')} />
+        <Badge label={t('MSG_FILE_UNDER_REVIEW')} tone="light" />
       </Success>
-      {holdId === undefined ? null : <Button label={t('UI_HOLD_BACK')} onPress={() => router.dismissTo(`/retencion/${holdId}`)} />}
-      <Button label={t('UI_FILE_TITLE')} tone={holdId === undefined ? 'primary' : 'secondary'} onPress={() => router.dismissTo('/expediente')} />
-      <Button label={t('UI_FILE_ADD')} tone="ghost" onPress={() => router.dismissTo('/expediente/nuevo')} />
+      <End>
+        {holdId === undefined ? null : <Button label={t('UI_HOLD_BACK')} onPress={() => router.dismissTo(`/retencion/${holdId}`)} />}
+        <Button label={t('UI_FILE_TITLE')} tone={holdId === undefined ? 'primary' : 'secondary'} onPress={() => router.dismissTo('/expediente')} />
+        <Button label={t('UI_FILE_ADD')} tone={holdId === undefined ? 'secondary' : 'ghost'} onPress={() => router.dismissTo('/expediente/nuevo')} />
+      </End>
     </Screen>
   );
 }

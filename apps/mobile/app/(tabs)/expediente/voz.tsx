@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Button } from '../../../components/Button';
+import { End } from '../../../components/Card';
 import { DictationButton } from '../../../components/DictationButton';
 import { Field } from '../../../components/Field';
 import { Screen } from '../../../components/Screen';
@@ -39,12 +40,12 @@ export default function Voz() {
 
   return (
     <Screen title={t('UI_VOICE_TITLE')} back>
-      <Txt>{t('MSG_FILE_VOICE_PROMPT')}</Txt>
+      <Txt color="soft">{t('MSG_FILE_VOICE_PROMPT')}</Txt>
       {action.busy ? (
-        <Working label={t('UI_VOICE_PROCESSING')} />
+        <Working label={t('UI_VOICE_PROCESSING')} art="voice" />
       ) : (
         <>
-          <DictationButton dictation={dictation} startLabel={t('UI_VOICE_START')} />
+          <DictationButton look="panel" dictation={dictation} startLabel={t('UI_VOICE_START')} />
           <Field
             label={t('UI_VOICE_FIELD')}
             value={text}
@@ -65,8 +66,10 @@ export default function Voz() {
               }}
             />
           ) : null}
-          {action.error ? <ErrorNote id={action.error} /> : null}
-          <Button label={t('UI_CONTINUE')} disabled={text.trim().length < MIN} onPress={submit} />
+          <End>
+            {action.error ? <ErrorNote id={action.error} /> : null}
+            <Button label={t('UI_CONTINUE')} disabled={text.trim().length < MIN} onPress={submit} />
+          </End>
         </>
       )}
     </Screen>

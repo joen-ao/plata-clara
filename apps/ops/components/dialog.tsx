@@ -2,8 +2,8 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from './ui';
 
-/** <dialog> nativo: foco atrapado, Esc y fondo inerte sin dependencias. Se monta abierto. */
-export function Dialog({ title, onClose, wide, children }: { title: string; onClose: () => void; wide?: boolean; children: ReactNode }) {
+/** <dialog> nativo: foco atrapado, Esc y fondo inerte sin dependencias. Se monta abierto. Con `aside`, dos columnas. */
+export function Dialog({ title, onClose, aside, children }: { title: string; onClose: () => void; aside?: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -20,11 +20,14 @@ export function Dialog({ title, onClose, wide, children }: { title: string; onCl
         onClose();
       }}
     >
-      <div className={cx('rounded-xl border border-line bg-surface shadow-xl', wide ? 'w-[720px]' : 'w-[420px]', 'max-w-full')}>
-        <h2 id={id} className="px-6 pt-5 text-lg font-semibold">
-          {title}
-        </h2>
-        <div className="px-6 pt-1 pb-6">{children}</div>
+      <div className={cx('grid max-w-full gap-7 rounded-[32px] bg-surface p-5 sm:p-8', aside ? 'w-[820px] sm:grid-cols-[minmax(0,1fr)_minmax(0,281px)]' : 'w-[460px]')}>
+        <div className="flex min-w-0 flex-col gap-4">
+          <h2 id={id} className={aside ? 't-page' : 'text-2xl leading-[30px] font-bold tracking-[-0.04em]'}>
+            {title}
+          </h2>
+          {children}
+        </div>
+        {aside}
       </div>
     </dialog>
   );
